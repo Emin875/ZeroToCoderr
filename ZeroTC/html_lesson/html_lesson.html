@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroToCoder | HTML Mastery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="loqo.png" type="image/x-icon">
+    <style>
+        :root {
+            --html-orange: #e44d26;
+            --html-bg: #0f111a;
+            --html-card: #1a1d29;
+            --html-border: #2d3142;
+            --html-text: #bfc2c7;
+            --html-white: #ffffff;
+            --sidebar-w: 320px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { 
+            background-color: var(--html-bg); 
+            color: var(--html-text); 
+            font-family: 'Inter', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            overflow: hidden; 
+        }
+
+        aside {
+            width: var(--sidebar-w);
+            background: var(--html-card);
+            border-right: 2px solid var(--html-border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .aside-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--html-border);
+            background: linear-gradient(to bottom, #1e2231, var(--html-card));
+        }
+
+        .logo-tag {
+            background: var(--html-orange);
+            color: white;
+            padding: 5px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .aside-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--html-white);
+            letter-spacing: -0.5px;
+        }
+
+        .lesson-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .nav-group-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4f566b;
+            margin: 25px 0 10px 10px;
+            font-weight: 800;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+        }
+
+/* ZeroToCoder Dark Mode Cədvəl Stili */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 25px 0;
+    background-color: #1e222d; /* Saytın fonuna yaxın tünd rəng */
+    border: 1px solid #2d3343;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+}
+
+table th {
+    background-color: #2d3343; /* Menyudakı tünd başlıq rəngi */
+    color: #ff5722; /* Sənin narıncı rəng tonun */
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #1e222d;
+}
+
+table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #2d3343;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Növbəli sətir rəngi - daha tünd ton */
+table tr:nth-child(even) {
+    background-color: #252a37;
+}
+
+/* Hover effekti - narıncı kölgə ilə */
+table tr:hover {
+    background-color: #2d3343;
+    transition: all 0.2s ease;
+}
+
+/* İlk və son sütunlar üçün kənar yuvarlaqlaşdırmanı qorumaq */
+table tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+table tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+
+        .nav-item:hover {
+            background: rgba(228, 77, 38, 0.05);
+            color: var(--html-orange);
+            border-color: rgba(228, 77, 38, 0.2);
+        }
+
+        .nav-item.active {
+            background: var(--html-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(228, 77, 38, 0.3);
+        }
+
+        .nav-num { opacity: 0.5; font-size: 0.7rem; }
+
+        main {
+            flex: 1;
+            background: radial-gradient(circle at top right, #161925, #0f111a);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--html-border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            background: rgba(15, 17, 26, 0.8);
+            z-index: 5;
+        }
+
+        .breadcrumb { font-size: 0.8rem; color: #4f566b; font-family: 'JetBrains Mono'; }
+        .breadcrumb span { color: var(--html-orange); }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 50px;
+            width: 100%;
+        }
+
+        .lesson-header { margin-bottom: 40px; }
+        .lesson-meta { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono';
+        }
+        .tag-version { color: var(--html-orange); border: 1px solid var(--html-orange); padding: 2px 8px; border-radius: 4px; }
+        .tag-time { color: #888; }
+
+        ::selection {
+            background: rgb(255, 102, 0);
+            color: rgb(255, 255, 255);
+        }
+
+        .title-h1 { 
+            font-size: 3.5rem; 
+            color: var(--html-white); 
+            font-weight: 900; 
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .code-window {
+            background: #011627;
+            border-radius: 12px;
+            border: 1px solid var(--html-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .code-top {
+            background: #0b0e14;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--html-border);
+        }
+
+        .code-file { font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #5f7e97; font-weight: 700; }
+        
+        .code-area {
+            padding: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .t-tag { color: #ff79c6; }
+        .t-attr { color: #50fa7b; }
+        .t-str { color: #f1fa8c; }
+        .t-comm { color: #6272a4; font-style: italic; }
+        .t-val { color: #bd93f9; }
+
+        .btn-copy {
+            background: transparent;
+            border: 1px solid #2d3142;
+            color: #bfc2c7;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Inter';
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-copy:hover { background: var(--html-orange); border-color: var(--html-orange); color: white; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: var(--html-card);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--html-orange);
+        }
+
+        .info-card h4 { color: var(--html-white); margin-bottom: 10px; font-size: 1rem; }
+        .info-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+
+        .main-footer {
+            padding: 40px 50px;
+            border-top: 1px solid var(--html-border);
+            text-align: center;
+            color: #4f566b;
+            font-size: 0.8rem;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--html-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--html-border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--html-orange); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeIn 0.5s ease forwards; }
+
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="aside-header">
+            <div class="logo-tag">HTML_ENGINE</div>
+            <h2 class="aside-title">ZeroToCoder</h2>
+        </div>
+        
+        <nav class="lesson-nav">
+            <div class="nav-group-label">HyperText Markup Language</div>
+            <div id="nav-list-1"></div>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="breadcrumb">ROOT / <span id="bread-category">DOM</span> / <span id="bread-title">INDEX</span></div>
+            <div style="font-family: 'JetBrains Mono'; font-size: 0.75rem; font-weight: 800; color: #4f566b;">
+                STATUS: <span style="color: #27c93f;">● ONLINE</span>
+            </div>
+        </header>
+
+        <div class="content-container animate" id="content-view">
+            </div>
+
+        <footer class="main-footer">
+            &copy; 2026 ZeroToCoder. Bütün hüquqlar qorunur.
+        </footer>
+    </main>
+
+    <script>
+        const htmlRepository = [
+            {
+                group: 1,
+                id: "what_is_html",
+                title: "HTML nədir?",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML (HyperText Markup Language) veb-səhifələrin strukturunu yaratmaq üçün istifadə olunan standart nişanlama dilidir. Bir çox insanın düşündüyünün əksinə, HTML bir proqramlaşdırma dili deyil, sənədin içindəki elementlərin (başlıqlar, paraqraflar, şəkillər) yerini və vəzifəsini müəyyən edən bir <q>skelet</q> sistemidir. <br> <br> <b>1. HTML-in Açılışı və Mənası</b> <br> • HyperText: Səhifələr arasında keçid etməyə imkan verən linklər (keçidlər) sistemidir. <br> • Markup Language: Mətni xüsusi <q>taqlar</q> (tags) vasitəsilə nişanlayaraq brauzerə onun nə olduğunu (məsələn: <q>bu bir başlıqdır</q>) izah edən dildir. <br><br> <b>2. HTML Necə İşləyir?</b><br>HTML faylları brauzerlər (Chrome, Safari, Edge) tərəfindən oxunur. Brauzer kodları deyil, həmin kodların təsvir etdiyi vizual görüntünü bizə təqdim edir. HTML-i bir binanın skeletinə bənzədə bilərik: <br> • HTML: Binanın daşıyıcı sütunları və divarları (Struktur). <br> • CSS: Binanın rəngi, dizaynı və görünüşü (Stil). <br> • JavaScript: Binadakı liftin işləməsi və ya avtomat qapılar (Funksionallıq). <br><br> <b>3. Əsas Kod Strukturu</b> <br> Hər bir HTML sənədi müəyyən bir qəlib daxilində yazılır:",
+                info: [
+                    { h: "&lt;!DOCTYPE html&gt;", p: "Brauzerə bu sənədin ən müasir standart olan HTML5 ilə yazıldığını bildirir." },
+                    { h: "&lt;html lang=<q>az</q>&gt;", p: "Saytın əsas dilinin Azərbaycan dili olduğunu göstərir. Bu, axtarış sistemləri (SEO) üçün çox xeyirlidir." },
+                    { h: "&lt;head&gt;", p: "Bu bölmə saytın <q>beyni</q> kimidir. Burada yazılanlar istifadəçiyə görünmür, lakin saytın parametrləri (başlıq, simvolların kodlaşdırılması) burada təyin olunur." },
+                    { h: "&lt;meta charset=<q>UTF-8</q>&gt;", p: "Azərbaycan əlifbasındakı xüsusi hərflərin (ə, ö, ğ, ç, ş, ı) internet brauzerlərində düzgün görünməsini təmin edir." },
+                    { h: "&lt;title&gt;", p: "Brauzerin yuxarı tab hissəsində görünən saytın adıdır." },
+                    { h: "&lt;body&gt;", p: "Saytın <q>bədəni</q>-dir. İstifadəçinin gördüyü bütün mətnlər, şəkillər və videolar məhz bu teqlərin arasına yazılır." }
+                ],
+                code: `<span class="t-comm">&lt;!-- Sənəd növü --&gt;</span>
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Sənəd Başlığı<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-comm">&lt;!-- Görünən hissə bura yazılır --&gt;</span>
+  <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+            {
+                group: 1,
+                id: "html_basics",
+                title: "HTML-in Əsasları (HTML Basics)",
+                meta: "v1.0 • 15 MIN",
+                desc: "Bu bölmədə biz HTML-in <q>onurğa sütununu</q> təşkil edən ən vacib kod nümunələrini dərindən öyrənəcəyik. Hər bir peşəkar veb-sayt məhz bu sadə bloklardan başlayır.<br><br> <b>1. HTML Sənəd Növünün Təyini (<!DOCTYPE html>)</b><br>Bütün HTML sənədləri mütləq <!DOCTYPE html> bəyannaməsi ilə başlamalıdır.<br> • Niyə vacibdir? Bu bir HTML teqi deyil, brauzerə (Chrome, Safari və s.) deyir ki: <q>Bu sənəd ən müasir olan HTML5 standartı ilə yazılıb</q>. Bu olmasa, brauzer səhifəni köhnə qaydalarla (Quirks mode) oxuya bilər və dizaynınız fərqli görünər. <br><br> <b>2. HTML Başlıqları (Headings)</b> <br> Başlıqlar məzmunu sistemləşdirmək və axtarış sistemlərinə (Google) saytın nə haqqında olduğunu bildirmək üçün istifadə olunur. HTML-də 6 səviyyəli başlıq var: <br> • &lt;h1&gt; — Səhifənin ən vacib başlığı (hər səhifədə yalnız bir dəfə istifadə edilməsi məsləhətdir). <br> • &lt;h2&gt; — Əsas bölmə başlıqları. <br> • &lt;h3&gt; — Alt bölmələr. <br> • &lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt; — Daha kiçik detallar üçün. <br><br> <b>3. HTML Paraqrafları (Paragraphs)</b> <br> Mətnləri qruplaşdırmaq üçün &lt;p&gt; teqi istifadə olunur. Brauzerlər hər paraqrafdan əvvəl və sonra avtomatik olaraq bir az boşluq əlavə edirlər. <br><br> <b>4. HTML Linkləri (Links)</b> <br> Linklər (keçidlər) internetin əsasıdır. <a> teqi vasitəsilə istifadəçini başqa bir səhifəyə yönləndiririk. <br> • <i>href</i> atributu: Linkin hara gedəcəyini (ünvanını) müəyyən edir. <br><br> <b>5. HTML Şəkilləri (Images)</b> <br> Səhifəyə vizuallıq qatmaq üçün <img> teqi istifadə olunur. Bu teqin bağlanış hissəsi (/img) yoxdur. <br> • Səhifəyə vizuallıq qatmaq üçün &lt;img&gt; teqi istifadə olunur. Bu teqin bağlanış hissəsi (/img) yoxdur. <br> • <i>src</i> (source): Şəklin ünvanı və ya fayl adı. <br> • <i>alt</i> (alternative text): Şəkil hər hansı səbəbdən yüklənməsə, yerində görünəcək yazı. <br> • Ölçülər: <i>width</i> (en) və <i>height</i> (hündürlük) atributları ilə şəklin ölçüsünü tənzimləyə bilərsiniz. <br><br> <b>6. HTML Səhifəsinin Tam Nümunəsi</b> <br> Gəlin öyrəndiyimiz hər şeyi bir yerdə görək:",
+                info: [
+                ],
+                code: `
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Mənim İlk Kodlarım<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Xoş Gəlmisiniz!<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu saytda proqramlaşdırmanın sirlərini öyrənəcəksiniz.<span class="t-tag">&lt;/p&gt;</span>
+    <br>
+    <span class="t-tag">&lt;h2&gt;</span>Faydalı Keçidlər<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;a <span class="t-attr">href=</span><span class="t-str">"ders3.html"</span>&gt;</span>Növbəti Dərsə Keç<span class="t-tag">&lt;/a&gt;</span>
+    <br>
+    <span class="t-tag">&lt;h2&gt;</span>Nümunə Şəkil<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;img <span class="t-attr">src=</span><span class="t-str">"web-dizayn.png"</span> <span class="t-attr">alt=</span><span class="t-str">"Veb dizayn nümunəsi" <span class="t-attr">width=</span><span class="t-str">"500"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+                        {
+                group: 1,
+                id: "html_elements",
+                title: "HTML Elementləri",
+                meta: "v1.0 • 15 MIN",
+                desc: "Veb-proqramlaşdırma dünyasında HTML Elementi səhifənin hər bir kiçik hissəsini (başlıq, şəkil, düymə) təyin edən əsas vahiddir. Əgər veb-saytı bir bina hesab etsək, elementlər həmin binanın kərpicləridir. <br><br> <b>1. Elementin Anatomiyası (Quruluşu)</b> <br> Peşəkar bir proqramçı bilməlidir ki, element sadəcə bir teq deyil. O, üç hissədən ibarət olan bir bütöv konstruksiyadır: <br> • Açılış Teqi (Start Tag): Elementin harada başladığını bildirir. Məsələn: &lt;p&gt; <br> • Məzmun (Content): İstifadəçinin ekranda görəcəyi əsas hissə. Məsələn: Salam Dünya! <br> • Bağlanış Teqi (End Tag): Elementin bitdiyini bildirir. Məsələn: &lt;/p&gt; <br><br> <b>2. Elementlərin Növləri: Blok və Sətir-içi</b> <br> HTML elementləri ekranda özlərini necə aparmalarına görə iki böyük qrupa bölünür: <br> • Blok Səviyyəli Elementlər (Block-level): Bu elementlər həmişə yeni sətirdən başlayır və səhifənin bütün enini (soldan sağa) tutur. <br> • <i>Nümunə:</i> &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;, &lt;ul&gt;, &lt;li&gt;. <br> • Sətir-içi Elementlər (Inline): Bu elementlər yeni sətirdən başlamır və yalnız daxilindəki yazı qədər yer tutur. <br> • <i>Nümunə:</i> &lt;a&gt;, &lt;span&gt;, &lt;b&gt;, &lt;i&gt;, &lt;img&gt;. <br><br> <b>3. &lt;Boş&gt; Elementlər (Empty Elements)</b> <br> Bəzi elementlərin daxilində heç bir məzmun olmur və onların bağlanış teqinə ehtiyacı yoxdur. Onlar sadəcə bir funksiyanı yerinə yetirir: <br> • &lt;br&gt; — Sətri aşağı salmaq (Line break). <br> • &lt;hr&gt; — Üfüqi ayırıcı xətt çəkmək. <br> • &lt;img&gt; — Şəkil yerləşdirmək. <br> • &lt;input&gt; — Məlumat daxil etmək üçün sahə. <br><br> <b>4. İç-içə Elementlər (Nested Elements)</b> <br> Peşəkar kod yazılışında elementlər bir-birinin daxilində yerləşir. Buna &lt;Nesting&gt; deyilir. Vacib Qayda: Birinci açılan teq, ən son bağlanmalıdır. <br> <b>Vacib Qayda:</b> Birinci açılan teq, ən son bağlanmalıdır. <br> • <i>Doğru:</i> &lt;p>Mən &lt;b&gt;qalın&lt;/b&gt; yazıram.&lt;/p&gt; <br> • <i>Səhv:</i> &lt;p&gt;Mən &lt;b&gt;qalın yazıram.&lt;/p&gt;&lt;/b&gt; <br><br> <b>5. Dərsin Sonu: Elementlərin İyerarxiyası və Struktur Nümunəsi</b> <br> Aşağıdakı kodda HTML elementlərinin necə bir-birinin daxilində yerləşdiyini (Nesting) və teqlərin düzgün bağlanma qaydasını müşahidə edə bilərsiniz. Bu, veb-səhifənin hər bir hissəsinin necə müstəqil bir element kimi formalaşdığını göstərir:",
+                info: [
+                ],
+                code: `
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Elements Mastery<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Xoş Gəldiniz!<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;hr&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>
+    Bu gün HTML-in <span class="t-tag">&lt;b&gt;</span>ən vacib<span class="t-tag">&lt;/b&gt;</span> hissəsini, yəni <span class="t-tag">&lt;i&gt;</span>elementləri<span class="t-tag">&lt;/i&gt;</span> öyrənirəm. 
+        Unutmayın ki, elementlər bir-birinin <span class="t-tag">&lt;u&gt;</span>daxilində<span class="t-tag">&lt;/u&gt;</span> yerləşə bilər.
+    <span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;h3&gt;</span>Öyrəndiyim Əsas Teqlər:<span class="t-tag">&lt;/h3&gt;</span>
+    <span class="t-tag">&lt;ul&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>h1 - h6:<span class="t-tag">&lt;/b&gt;</span>Başlıqlar üçün.<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>p:<span class="t-tag">&lt;/b&gt;</span>Mətn paraqrafları üçün.<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>br:<span class="t-tag">&lt;/b&gt;</span>Sətri aşağı salmaq üçün (Boş element).<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ul&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span><span class="t-tag">&lt;small&gt;</span>Səhifənin sonu. &copy; 2026 Emin.<span class="t-tag">&lt;/small&gt;</span><span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+            {
+                group: 1,
+                id: "html_attributes",
+                title: "HTML Atributları",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML elementləri təkbaşına sadəcə bir struktur yaradırsa, <b>atributlar</b> həmin struktura funksionallıq və əlavə məlumat qatır. Bir elementin haraya link verəcəyini, şəklin haradan gələcəyini və ya elementin adını atributlar təyin edir. <br><br> <b>1. Atributun Qızıl Qaydaları</b> <br> Peşəkar kod yazılışında atributlarla bağlı 3 əsas qayda var: <br> • Həmişə açılış teqində yazılır. <br> • Ad və Dəyər cütlüyü şəklində olur: ad='dəyər'. <br> • Dəyərlər həmişə dırnaq işarəsi daxilində yazılır. <br><br> <b>2. Ən Çox İstifadə Olunan Vacib Atributlar</b> <br> • <b>href:</b> &lt;a&gt; teqi ilə istifadə olunur və keçid ünvanını göstərir. <br> <i>Nümunə: &lt;a href='https://google.com'&gt;Axtarış&lt;/a&gt;</i> <br><br> • <b>src və alt:</b> &lt;img&gt; teqi üçün mütləqdir. src şəklin yolunu, alt isə şəkil yüklənməyəndə görünəcək mətni göstərir. <br> <i>Nümunə: &lt;img src='logo.png' alt='Logo'&gt;</i> <br><br> • <b>width və height:</b> Şəkillərin enini və hündürlüyünü təyin edir. <br> <i>Nümunə: &lt;img src='profil.jpg' width='200' height='200'&gt;</i> <br><br> • <b>lang:</b> Həmişə &lt;html&gt; teqində yazılır və saytın dilini bildirir. <br> <i>Nümunə: &lt;html lang='az'&gt;</i> <br><br> <b>3. Qlobal Atributlar</b> <br> Bəzi atributlar var ki, onları istənilən HTML elementinə əlavə etmək olar: <br> • <b>id:</b> Elementə unikal (təkrarolunmaz) bir ad verir. <br> • <b>class:</b> Elementləri qruplaşdırmaq üçün istifadə olunur. <br> • <b>title:</b> Siçanı elementin üzərinə gətirəndə çıxan kiçik məlumat yazısı. <br><br> <b>4. Dərsin Sonu: Atributlar və Funksionallıq Nümunəsi</b> <br> Aşağıdakı kodda HTML elementlərinin atributlar vasitəsilə necə fərdiləşdirildiyini və əlavə funksiyalar qazandığını görə bilərsiniz. Bu, teqlərin sadəcə bir yazı deyil, interaktiv bir elementə çevrildiyi peşəkar nümunədir:",
+                info: [
+                    { h: "href", p: "&lt;a&gt; teqi ilə istifadə olunur və keçid ediləcək ünvanı (URL) göstərir." },
+                    { h: "src", p: "&lt;img&gt; teqi üçün mütləqdir. Şəklin hansı qovluqda və ya saytda olduğunu bildirir." },
+                    { h: "alt", p: "Şəkil yüklənməyəndə və ya görmə məhdudiyyətli şəxslər üçün şəkli təsvir edən mətndir." },
+                    { h: "width / height", p: "Şəkillərin enini və hündürlüyünü təyin etmək üçün istifadə olunur." },
+                    { h: "target", p: "Linkin eyni pəncərədə və ya yeni tabda (_blank) açılacağını təyin edir." },
+                    { h: "lang", p: "&lt;html&gt; teqində yazılır və bütün səhifənin dilini brauzerə bildirir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Atributlar Dünyası<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Mənim Layihələrim<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;p</span> <span class="t-attr">id=</span><span class="t-str">"intro"</span> <span class="t-attr">title=</span><span class="t-str">"Giriş mətni"</span><span class="t-tag">&gt;</span>
+        GitHub profilimə keçid edə bilərsiniz.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://github.com"</span> <span class="t-attr">target=</span><span class="t-str">"_blank"</span><span class="t-tag">&gt;</span>Profilimi Gör<span class="t-tag">&lt;/a&gt;</span>
+
+    <span class="t-tag">&lt;br&gt;&lt;br&gt;</span>
+
+    <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"image.png"</span> <span class="t-attr">alt=</span><span class="t-str">"Nümunə"</span> <span class="t-attr">width=</span><span class="t-str">"120"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_headings",
+                title: "HTML Başlıqları",
+                meta: "v1.0 • 15 MIN",
+                desc: "Veb-səhifələrdə məlumatın strukturunu qurmaq üçün <b>Başlıqlar</b> (Headings) istifadə olunur. Onlar oxucuya (və axtarış sistemlərinə) səhifənin hansı hissəsinin daha vacib olduğunu bildirir. <br><br> <b>1. Başlıq Səviyyələri (h1 - h6)</b> <br> HTML-də cəmi 6 növ başlıq var. Rəqəm böyüdükcə başlığın əhəmiyyəti və vizual ölçüsü kiçilir: <br> • <b>&lt;h1&gt;:</b> Ən böyük və əsas başlıq. Bir səhifənin <q>adıdır</q>. <br> • <b>&lt;h2&gt;:</b> Əsas bölmələrin başlığı. <br> • <b>&lt;h3&gt;:</b> Alt bölmələr üçün. <br> • <b>&lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt;:</b> Daha kiçik detallar və nadir hallarda istifadə olunan başlıqlar. <br><br> <b>2. Peşəkar Qaydalar (SEO üçün vacibdir)</b> <br> • <b>Yalnız bir ədəd &lt;h1&gt;:</b> Hər səhifədə yalnız bir dənə &lt;h1&gt; teqi olmalıdır. <br> • <b>Ardıcıllığı qoru:</b> Heç vaxt &lt;h1&gt;-dən birbaşa &lt;h3&gt;-ə tullanma. Pilləkən kimi h1 -> h2 -> h3 ardıcıllığı ilə getməlisən. <br> • <b>Ölçü üçün istifadə etmə:</b> Yazını sadəcə böyük göstərmək üçün başlıq teqlərindən istifadə etməyin. Teqlər yalnız məna daşımalıdır. <br><br> <b>3. Dərsin Sonu: Başlıqlar və Struktur Nümunəsi</b> <br> Aşağıdakı kodda başlıqların necə iyerarxik (pilləli) şəkildə düzüldüyünü görə bilərsən. Bu, peşəkar bir veb-saytın skeletidir:",
+                info: [
+                    { h: "&lt;h1&gt;", p: "Səhifənin ən yüksək səviyyəli başlığıdır. Google üçün ən vacib mətndir." },
+                    { h: "&lt;h2&gt;", p: "Mövzunun ana başlıqları üçün istifadə olunur." },
+                    { h: "&lt;h3&gt;", p: "H2 başlıqlarının altındakı mövzuları qruplaşdırır." },
+                    { h: "&lt;h4&gt; - &lt;h6&gt;", p: "Daha aşağı dərəcəli başlıq iyerarxiyasını təmsil edir." },
+                    { h: "SEO Mənası", p: "Başlıqlar axtarış motorlarına saytın skeletini başa düşməyə kömək edir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Başlıqlar Dərsi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>Azərbaycanın Tarixi Şəhərləri<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Qədim şəhərlərimiz haqqında məlumat:<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>1. Bakı Şəhəri<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bakı ölkəmizin paytaxtıdır.<span class="t-tag">&lt;/p&gt;</span>
+    
+    <span class="t-tag">&lt;h3&gt;</span>Bakının Tarixi Abidələri<span class="t-tag">&lt;/h3&gt;</span>
+    <span class="t-tag">&lt;ul&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>İçərişəhər<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>Qız Qalası<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ul&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>2. Gəncə Şəhəri<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Gəncə ikinci ən böyük şəhəridir.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-tag">&lt;hr&gt;</span>
+        <span class="t-tag">&lt;p&gt;&lt;small&gt;</span>&copy; 2026 ZeroToCoder Ensiklopediyası<span class="t-tag">&lt;/small&gt;&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_paragraphs",
+                title: "HTML Paraqrafları",
+                meta: "v1.0 • 10 MIN",
+                desc: "Veb-səhifədəki düz mətnləri qruplaşdırmaq və onları nizamlı şəkildə təqdim etmək üçün <b>Paraqraflardan</b> istifadə olunur. <br><br> <b>1. Paraqrafın İşləmə Prinsipi</b> <br> Brauzerlər hər bir &lt;p&gt; teqindən əvvəl və sonra avtomatik olaraq bir qədər boşluq (margin) əlavə edir. Bu, mətn bloklarının bir-birinə yapışmasının qarşısını alır. <br> • <b>Qeyd:</b> HTML-də kod daxilində nə qədər çox boşluq (space) və ya yeni sətir (enter) qoysanız da, brauzer bunların hamısını tək bir boşluq kimi qəbul edəcək. Məhz buna görə mətnləri bölmək üçün mütləq &lt;p&gt; teqi lazımdır.<br><br> <b>2. Sətir Altına Keçid (&lt;br&gt;)</b> <br> Yeni paraqrafa keçmədən, mətni sadəcə aşağı sətirdən davam etdirmək üçün istifadə olunur. Bu teqin bağlanış teqi yoxdur. <br><br> <b>3. Üfüqi Bölücü Xətt (&lt;hr&gt;)</b> <br> Mövzuları bir-birindən vizual olaraq ayırmaq üçün istifadə olunan düz xəttdir. Səhifənin bir hissəsinin bitdiyini və yeni mövzunun başladığını göstərir. <br><br> <b>4. Ön-formatlı Mətn (&lt;pre&gt;)</b> <br> Əgər mətni kodda necə yazmısınızsa (boşluqlar və enter-lər daxil olmaqla) brauzerdə də eynilə görünməsini istəyirsinizsə, bu teqdən istifadə etməlisiniz. <br><br> <b>5. Dərsin Sonu: Mətn Strukturu və Boşluq Nümunəsi</b> <br> Aşağıdakı kodda paraqrafların, sətir keçidlərinin və ön-formatlı mətnlərin real veb-səhifədə necə göründüyünü müşahidə edə bilərsən. Bu, mətnlərin oxunurluğunu təmin edən əsas struktur nümunəsidir:",
+                info: [
+                    { h: "&lt;p&gt;", p: "Mətnləri paraqraflara bölmək üçün istifadə olunan əsas teqdir." },
+                    { h: "&lt;br&gt;", p: "Mətni növbəti sətirə keçirən boş elementdir." },
+                    { h: "&lt;hr&gt;", p: "Mövzular arasında üfüqi ayırıcı xətt çəkir." },
+                    { h: "&lt;pre&gt;", p: "Bütün boşluqları və sətir keçidlərini olduğu kimi qoruyur." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Paraqraf Nümunəsi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Standart Paraqraf<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu birinci paraqrafdır. Brauzer bunun ətrafında boşluq buraxır.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu isə ikinci paraqrafdır.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Sətir Keçidi (&lt;br&gt;)<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu mətndə birinci sətir bitir,<span class="t-tag">&lt;br&gt;</span>
+    bu isə eyni paraqraf daxilindəki ikinci sətirdir.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Ön-formatlı Mətn (&lt;pre&gt;)<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;pre&gt;</span>
+        Burada   necə    boşluq
+        qoyuramsa,   brauzerdə
+        eləcə   görünəcək.
+    <span class="t-tag">&lt;/pre&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_styles",
+                title: "HTML Styles",
+                meta: "v1.0 • 20 MIN",
+                desc: "HTML-də hər bir elementin brauzer tərəfindən verilən standart bir görünüşü var (məsələn, başlıqlar qara və qalın, fon isə ağ olur). Lakin biz bu elementlərin rəngini, ölçüsünü, şriftini və yerləşməsini dəyişmək üçün <b>style</b> atributundan istifadə edirik. <br><br> Bu üsula proqramlaşdırmada <b><q>Inline CSS</q></b> (Sətiriçi CSS) deyilir. Çünki biz stili birbaşa HTML teqinin daxilində yazırıq. <br><br> <b>1. Style Atributunun Sintaksisi</b> <br> Atributun yazılış qaydası belədir: <br> &lt;teq style=<q>xüsusiyyət: dəyər;</q>&gt; <br><br> Burada: <br> • <b>Property (Xüsusiyyət):</b> Nəyi dəyişmək istəyirik? (məsələn: rəng, ölçü). <br> • <b>Value (Dəyər):</b> Onu necə dəyişmək istəyirik? (məsələn: qırmızı rəng, 20px ölçü). <br><br> <b>2. Ən Çox İstifadə Olunan Stil Xüsusiyyətləri</b> <br> Veb-səhifəni gözəlləşdirmək üçün ən çox bu 5 xüsusiyyətdən istifadə edəcəyik: <br> • <b>background-color (Fon Rəngi):</b> Elementin arxa fonunu rəngləyir. Bütün səhifənin rəngini dəyişmək üçün &lt;body&gt; teqinə verilir. <br> • <b>color (Mətn Rəngi):</b> Yazının rəngini təyin edir. <br> • <b>font-family (Şrift növü):</b> Yazının tipini dəyişir (məsələn: <q>Arial</q>, <q>Verdana</q>, <q>Courier New</q>). <br> • <b>font-size (Yazı Ölçüsü):</b> Yazının nə qədər böyük və ya kiçik olacağını (adətən piksel - px ilə) müəyyən edir. <br> • <b>text-align (Mətnin Düzləndirilməsi):</b> Yazını sola, sağa və ya mərkəzə (center) çəkmək üçün istifadə olunur. <br><br> <b>3. Rənglərin İstifadəsi</b> <br> HTML-də rəngləri 3 cür təyin edə bilərik: <br> 1. Adla: red, blue, green, tomato, powderblue. <br> 2. Hex Kodla: #ff0000 (qırmızı), #0000ff (mavi). <br> 3. RGB ilə: rgb(255, 99, 71). <br><br> <b>4. Niyə CSS varkən Style atributunu öyrənirik?</b> <br> Gələcəkdə biz bütün dizaynı ayrı bir .css faylında yazacağıq. Lakin bəzən konkret bir elementə (məsələn, yalnız bir paraqrafa) təcili və xüsusi bir stil vermək lazım olduqda, style atributu bizim ən sürətli köməkçimiz olur.",
+                info: [
+                    { h: "background-color", p: "Elementin arxa fon rəngini təyin edir." },
+                    { h: "color", p: "Mətnin (yazının) rəngini müəyyənləşdirir." },
+                    { h: "font-family", p: "Yazı tipini (şrifti) dəyişmək üçün istifadə olunur." },
+                    { h: "font-size", p: "Mətnin ölçüsünü (px, em, %) təyin edir." },
+                    { h: "text-align", p: "Mətni üfüqi istiqamətdə düzləndirir (left, center, right)." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Styles - Dizayn Təməlləri<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body</span> <span class="t-attr">style=</span><span class="t-str">"background-color: powderblue;"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-tag">&lt;h1</span> <span class="t-attr">style=</span><span class="t-str">"text-align: center; color: darkblue; font-family: Arial;"</span><span class="t-tag">&gt;</span>
+        ZeroToCoder Ensiklopediyasına Xoş Gəldiniz!
+    <span class="t-tag">&lt;/h1&gt;</span>
+    
+    <span class="t-tag">&lt;hr</span> <span class="t-attr">style=</span><span class="t-str">"border: 1px solid blue;"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"color: red; font-size: 20px; font-family: Verdana;"</span><span class="t-tag">&gt;</span>
+        Bu paraqraf qırmızı rəngdə və 20 piksel ölçüsündədir.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;div</span> <span class="t-attr">style=</span><span class="t-str">"background-color: white; border: 2px dashed orange; padding: 10px;"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h2</span> <span class="t-attr">style=</span><span class="t-str">"font-family: 'Courier New'; color: green;"</span><span class="t-tag">&gt;</span>Kodlaşdırma Dünyası<span class="t-tag">&lt;/h2&gt;</span>
+        <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"font-family: 'Courier New';"</span><span class="t-tag">&gt;</span>
+            Bu hissədə yazılar sanki köhnə yazı makinasında yazılmış kimi görünür.
+        <span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-tag">&lt;br&gt;</span>
+
+    <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"text-align: right; color: gray; font-style: italic;"</span><span class="t-tag">&gt;</span>
+        Müəllif: Emin Məhərrəmli
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-tag">&lt;hr&gt;</span>
+        <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"text-align: center; font-size: 12px;"</span><span class="t-tag">&gt;</span>
+            &copy; 2026 ZeroToCoder | Bütün hüquqlar qorunur.
+        <span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_formatting",
+                title: "HTML Text Formatting",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML-də mətnləri sadəcə yazmaq kifayət deyil; bəzən biz müəyyən sözləri qalın, maili, altıxətli və ya xüsusi vurğulanmış şəkildə göstərməliyik. <br><br> <b>1. Fiziki və Semantik Formatlandırma</b> <br> HTML-də formatlandırma teqləri iki qrupa bölünür: <br> • <b>Fiziki teqlər:</b> Yazının sadəcə xarici görünüşünü dəyişir (məsələn, &lt;b&gt;). <br> • <b>Semantik teqlər:</b> Yazının həm görünüşünü dəyişir, həm də brauzerə <q>bu söz vacibdir</q> mesajını verir (məsələn, &lt;strong&gt;). <br><br> <b>2. Əsas Formatlandırma Teqləri</b> <br> • <b>&lt;b&gt; və &lt;strong&gt;:</b> Yazını qalın edir. <br> • <b>&lt;i&gt; və &lt;em&gt;:</b> Yazını maili (kursiv) edir. <br> • <b>&lt;mark&gt;:</b> Mətnin arxa fonunu sarı markerlə boyayır. <br> • <b>&lt;small&gt;:</b> Mətni standart ölçüdən bir qədər daha kiçik göstərir. <br> • <b>&lt;del&gt;:</b> Yazının üstündən xətt çəkir (silinmiş kimi). <br> • <b>&lt;ins&gt;:</b> Yazının altından xətt çəkir (yeni əlavə edilmiş kimi). <br> • <b>&lt;sub&gt; və &lt;sup&gt;:</b> Alt və üst indekslər yaratmaq üçündür. <br><br> <b>3. Nə zaman hansını istifadə etməli?</b> <br> Peşəkar proqramçılar məna daşıyan teqlərə (&lt;strong&gt;, &lt;em&gt;) daha çox üstünlük verirlər. Çünki görmə məhdudiyyətli şəxslər üçün ekran oxuyucu proqramlar bu teqlərə çatanda həmin sözü daha fərqli tonla oxuyur. <br><br> <b>4. Dərsin Sonu: Mətn Formatlandırma Nümunəsi</b> <br> Aşağıdakı kodda öyrəndiyimiz bütün teqlərin real tətbiqini görə bilərsən. Bu, mətnlərlə zəngin bir səhifənin necə qurulduğunun ən yaxşı nümunəsidir:",
+                info: [
+                    { h: "&lt;strong&gt;", p: "Mətnin vacibliyini bildirir və onu qalın göstərir." },
+                    { h: "&lt;em&gt;", p: "Mətni vurğulayır və maili (kursiv) edir." },
+                    { h: "&lt;mark&gt;", p: "Yazını diqqət çəkmək üçün sarı rənglə markerləyir." },
+                    { h: "&lt;sub&gt; / &lt;sup&gt;", p: "Kimyəvi və riyazi formullar yazmaq üçün indekslər yaradır." },
+                    { h: "&lt;del&gt; / &lt;ins&gt;", p: "Mətnin redaktə olunduğunu (silinmə/əlavə) göstərir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Mətn Formatlandırma<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>Kitab Təqdimatı<span class="t-tag">&lt;/h1&gt;</span>
+
+    <span class="t-tag">&lt;p&gt;</span>
+        Bu kitab <span class="t-tag">&lt;strong&gt;</span>tamamilə pulsuzdur<span class="t-tag">&lt;/strong&gt;</span> və 
+        <span class="t-tag">&lt;em&gt;</span>proqramlaşdırmaya yeni başlayanlar<span class="t-tag">&lt;/em&gt;</span> üçün nəzərdə tutulub.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;p&gt;</span>
+        Köhnə qiymət: <span class="t-tag">&lt;del&gt;</span>20 AZN<span class="t-tag">&lt;/del&gt;</span> <span class="t-tag">&lt;br&gt;</span>
+        Yeni qiymət: <span class="t-tag">&lt;mark&gt;</span>10 AZN<span class="t-tag">&lt;/mark&gt;</span>
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Elmi Qeydlər<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Suyun formulu: H<span class="t-tag">&lt;sub&gt;</span>2<span class="t-tag">&lt;/sub&gt;</span>O<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Riyazi tənlik: E = mc<span class="t-tag">&lt;sup&gt;</span>2<span class="t-tag">&lt;/sup&gt;</span><span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-tag">&lt;p&gt;&lt;small&gt;</span>&copy; 2026 ZeroToCoder Ensiklopediyası<span class="t-tag">&lt;/small&gt;&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_quotations",
+                title: "HTML Quotations",
+                meta: "v1.0 • 20 MIN",
+                desc: "Veb-səhifələrdə məlumat paylaşarkən tez-tez başqa mənbələrdən (kitablardan, məşhur şəxslərdən və ya digər saytlardan) sitatlar gətiririk. HTML bizə bu sitatları sadəcə yazı kimi deyil, brauzerə və axtarış sistemlərinə <q>bu mətn bir sitatdır</q> mesajını verən xüsusi teqlər təqdim edir. <br><br> <b>1. Uzun Sitatlar: &lt;blockquote&gt;</b> <br> Əgər sitat gətirdiyiniz mətn bir neçə sətirdən ibarətdirsə və başqa bir mənbədən götürülübsə, &lt;blockquote&gt; teqindən istifadə olunur. <br> • <b>Xüsusiyyəti:</b> Brauzerlər adətən bu teq daxilindəki mətni hər iki tərəfdən (xüsusən soldan) boşluq buraxaraq (indent) mərkəzə doğru çəkir. <br> • <i>cite</i> <b>atributu:</b> Bu teqin daxilində cite atributu yazaraq sitatın hansı URL ünvanından götürüldüyünü qeyd edə bilərsiniz (bu məlumat ekranda görünmür, amma kodun daxilində mənbəni təsdiqləyir). <br><br> <b>2. Qısa Sitatlar: &lt;q&gt;</b> <br> Cümlə daxilində verilən qısa sitatlar üçün istifadə olunur. <br> • <b>Xüsusiyyəti:</b> Brauzer &lt;q&gt; teqi daxilindəki yazını avtomatik olaraq dırnaq işarələrinə (<q> </q>) alır. Sizin əlavə olaraq klaviaturadan dırnaq qoymağınıza ehtiyac qalmır. <br><br> <b>3. Abbreviaturalar və Akronimlər: &lt;abbr&gt;</b> <br> Bir sözün qısaltmasını yazarkən istifadə olunur (məsələn: HTML, BMT, NASA). <br> • <b>title atributu:</b> Bu teqin daxilində title atributu mütləq yazılmalıdır. İstifadəçi siçanı qısaltmanın üzərinə gətirəndə həmin sözün tam açılışı kiçik bir pəncərədə görünür. <br><br> <b>4. Əlaqə Məlumatları: &lt;address&gt;</b> <br> Bir sənədin və ya məqalənin müəllifi/sahibi üçün əlaqə məlumatlarını təyin edir. <br> • <b>Xüsusiyyəti:</b> Bu teq daxilindəki mətn adətən maili (italic) formada görünür və brauzer bu hissənin fiziki bir ünvan və ya əlaqə vasitəsi olduğunu anlayır. <br><br> <b>5. Əsər Adları: &lt;cite&gt;</b> <br> Bir kitabın, mahnının, filmin, rəsmin və ya hər hansı bir yaradıcılıq işinin adını qeyd etmək üçün istifadə olunur. <br> • <b>Xüsusiyyəti:</b> Mətni maili (italic) edir. Diqqət edin: Müəllifin adını deyil, əsərin öz adını bu teqin daxilinə yazmaq peşəkar qaydadır. <br><br> <b>6. Yazı İstiqamətini Dəyişmək: &lt;bdo&gt;</b> <br> Bi-Directional Override (İkitərəfli Üstələmə) deməkdir. Cari mətn istiqamətini dəyişmək üçün istifadə olunur. <br> • <b>dir atributu:</b> <i>dir=<q>rtl</q></i> (right-to-left) yazsanız, mətn sondan əvvələ doğru (tərs) yazılacaq. <br><br> <b>7. Dərsin Sonu: Sitatlar və İstinadlar Nümunəsi</b> <br> Aşağıdakı kodda bütün bu elementlərin bir yerdə necə istifadə olunduğunu və veb-səhifənin semantik strukturuna necə təsir etdiyini görə bilərsiniz:",
+                info: [
+                    { h: "&lt;blockquote&gt;", p: "Digər mənbədən gələn uzun sitat blokunu təyin edir." },
+                    { h: "&lt;q&gt;", p: "Mətn daxilində qısa, dırnaqlı sitat yaradır." },
+                    { h: "&lt;abbr&gt;", p: "Qısaltmaların üzərinə gəldikdə tam mənasını göstərir." },
+                    { h: "&lt;cite&gt;", p: "Yaradıcılıq işinin (kitab, film və s.) adını qeyd edir." },
+                    { h: "&lt;address&gt;", p: "Müəllifin əlaqə məlumatlarını formatlandırır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Sitatlar və İstinadlar<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>Dünya Klassiklərindən Sitatlar<span class="t-tag">&lt;/h1&gt;</span>
+
+    <span class="t-tag">&lt;p&gt;</span>Məşhur fizik <span class="t-tag">&lt;abbr</span> <span class="t-attr">title=</span><span class="t-str">"Albert Einstein"</span><span class="t-tag">&gt;</span>A.Eynşteyn<span class="t-tag">&lt;/abbr&gt;</span> demişdir:<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;blockquote</span> <span class="t-attr">cite=</span><span class="t-str">"https://example.com/einstein-quotes"</span><span class="t-tag">&gt;</span>
+        Təxəyyül bilikdən daha vacibdir. Çünki bilik məhduddur, təxəyyül isə bütün dünyanı əhatə edir.
+    <span class="t-tag">&lt;/blockquote&gt;</span>
+
+    <span class="t-tag">&lt;p&gt;</span>Vilyam Şekspir özünün <span class="t-tag">&lt;cite&gt;</span>Hamlet<span class="t-tag">&lt;/cite&gt;</span> əsərində yazır:<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span><span class="t-tag">&lt;q&gt;</span>Olmaq ya olmamaq, bax budur məsələ.<span class="t-tag">&lt;/q&gt;</span><span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h3&gt;</span>Müəlliflə Əlaqə:<span class="t-tag">&lt;/h3&gt;</span>
+    <span class="t-tag">&lt;address&gt;</span>
+        ZeroToCoder Layihəsi<span class="t-tag">&lt;br&gt;</span>
+        Bakı şəhəri, Azərbaycan<span class="t-tag">&lt;br&gt;</span>
+        E-poçt: <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"mailto:info@zerotocoder.com"</span><span class="t-tag">&gt;</span>info@zerotocoder.com<span class="t-tag">&lt;/a&gt;</span>
+    <span class="t-tag">&lt;/address&gt;</span>
+
+    <span class="t-tag">&lt;p&gt;</span>Tərs yazı nümunəsi: <span class="t-tag">&lt;bdo</span> <span class="t-attr">dir=</span><span class="t-str">"rtl"</span><span class="t-tag">&gt;</span>Bu yazı sağdan sola yazılacaq.<span class="t-tag">&lt;/bdo&gt;</span><span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-tag">&lt;p&gt;&lt;small&gt;</span>&copy; 2026 ZeroToCoder Ensiklopediyası<span class="t-tag">&lt;/small&gt;&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "010",
+                title: "HTML Comments",
+                meta: "v1.0 • 15 MIN",
+                desc: "Professional proqram təminatı hazırlanmasında və veb-inkişafda kodun oxunurluğu (readability) ən azı kodun işləməsi qədər vacibdir. HTML daxilində bizə bu oxunurluğu təmin edən ən güclü vasitə Şərhlər (Comments) elementidir. Şərhlər, brauzerin emal (render) prosesinə daxil edilməyən, istifadəçi interfeysində əks olunmayan, lakin mənbə kodunda (source code) proqramçılar üçün saxlanılan xüsusi annotasiyalardır. <br><br> <b>1. Şərhin Sintaksisi və Quruluşu</b> <br> HTML-də şərhlər xüsusi bir başlanğıc və bitiş etiketi ilə təyin olunur. Bu etiketlər brauzerə bildiriş göndərir ki, aradakı mətni tamamilə görməzdən gəlsin. <br><br> Başlanğıc teqi: &lt;!-- <br> Bitiş teqi: -- &gt; (İki tire və böyükdür işarəsi ilə bitir) <br><br> Bu strukturun içərisində istənilən sayda simvol, söz və ya bütöv kod blokları yerləşdirilə bilər. Əsas şərt odur ki, şərh daxilində əlavə tire qrupları istifadə edilməsin, çünki bu, bəzi köhnə brauzerlərdə şərhin vaxtından əvvəl bitməsinə və kodun pozulmasına səbəb ola bilər. <br><br> <b>2. Şərhlərin Geniş İstifadə Sahələri</b> <br> Professional layihələrdə şərhlər sadəcə <q>qeyd</q> deyil, həm də bir idarəetmə vasitəsidir: <br><br> • <b>Strukturun Bölünməsi (Sectioning):</b> Minlərlə sətirlik kod daxilində <q>Naviqasiya</q>, <q>Əsas Məzmun</q>, <q>Sidebar</q> və <q>Footer</q> kimi hissələri tapmaq çətin ola bilər. Şərhlər vasitəsilə kodun daxilində vizual <q>sərhədlər</q> yaradılır. <br> • <b>Mürəkkəb Məntiqin İzahı:</b> Bəzən bir HTML strukturunun (məsələn, iç-içə keçmiş 10 dənə div elementinin) nə məqsədlə yazıldığını izah etmək üçün qısa və aydın şərhlər qoyulur. Bu, layihəyə sonradan qoşulan digər proqramçıların işini asanlaşdırır. <br> • <b>Debugging və Test Prosesi:</b> Əgər səhifədə bir xəta varsa və ya müəyyən bir dizayn elementini müvəqqəti olaraq gizlətmək lazımdırsa, həmin kod blokunu şərhə alaraq silmədən deaktiv etmək olar. Bu, kodu itirmədən təcrübələr aparmağa imkan verir. <br><br> <b>3. Təhlükəsizlik və Görünürlük Faktoru</b> <br> Baxmayaraq ki, şərhlər veb-səhifənin dizaynında görünmür, onlar <q>Client-side</q> (istifadəçi tərəfi) məlumatlardır. Yəni hər hansı bir ziyarətçi brauzerdə <q>View Page Source</q> funksiyasından istifadə edərək kodun daxilindəki bütün şərhləri oxuya bilər. <br><br> <b>Xəbərdarlıq:</b> Bu səbəbdən, şərhlər daxilində server ünvanları, məlumat bazası giriş məlumatları, gizli API açarları və ya komanda daxili şəxsi söhbətlər yerləşdirilməməlidir. <br><br> <b>4. Çoxsətirli və İç-içə Şərhlər</b> <br> HTML bizə mətni sətirlərə bölmək imkanı verir. Siz bir şərh etiketini açıb, 50 sətir yazı yazıb, sonda bağlaya bilərsiniz. Lakin unutmayın ki, HTML-də şərhləri bir-birinin daxilində (nested) yazmaq olmaz. Yəni bir şərh blokunun içində ikinci bir &lt;!-- --&gt; açmaq sintaksis xətasına yol açacaqdır. <br><br> <b>Dərsin Sonu: Professional Şərh Tətbiqi Nümunəsi</b> <br> Aşağıdakı kodda bir proqramçının öz kodunu necə sənədləşdirdiyini və bölmələri necə ayırdığını müşahidə edə bilərsiniz. Bu nümunə təmiz və oxunaqlı kod standartlarına uyğun hazırlanmışdır:",
+                info: [
+                    { h: "&lt;!-- ... --&gt;", p: "Şərh yaratmaq üçün istifadə olunan yeganə standart formatdır." },
+                    { h: "Görünməzlik", p: "Brauzer bu etiketlər arasındakı heç bir elementi ekranda əks etdirmir." },
+                    { h: "Təhlükəsizlik", p: "Şərhlər mənbə kodunda aşkar olduğu üçün gizli məlumatlar yazıla bilməz." },
+                    { h: "Təmiz Kod", p: "Kodun oxunurluğunu artıraraq sənədləşdirmə işini asanlaşdırır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Professional Şərh Sistemi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- ############################################ --&gt;</span>
+    <span class="t-com">&lt;!-- NAVİQASİYA MENYUSU BAŞLAYIR --&gt;</span>
+    <span class="t-com">&lt;!-- ############################################ --&gt;</span>
+    <span class="t-tag">&lt;nav&gt;</span>
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"index.html"</span><span class="t-tag">&gt;</span>Ana Səhifə<span class="t-tag">&lt;/a&gt;</span>
+    <span class="t-tag">&lt;/nav&gt;</span>
+
+    <span class="t-com">&lt;!-- Əsas Məzmun Bloku --&gt;</span>
+    <span class="t-tag">&lt;main&gt;</span>
+        <span class="t-tag">&lt;h1&gt;</span>Proqramlaşdırma Ensiklopediyası<span class="t-tag">&lt;/h1&gt;</span>
+        
+        <span class="t-com">&lt;!-- DİQQƏT: Aşağıdakı reklam bloku müvəqqəti olaraq gizlədilib --&gt;</span>
+        <span class="t-com">&lt;!-- 
+        &lt;div class="ads"&gt;
+            &lt;p&gt;Reklam sahəsi&lt;/p&gt;
+        &lt;/div&gt; 
+        --&gt;</span>
+
+        <span class="t-tag">&lt;p&gt;</span>HTML öyrənmək çox maraqlıdır.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/main&gt;</span>
+
+    <span class="t-com">&lt;!-- SAYTIN SONU (FOOTER) --&gt;</span>
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-com">&lt;!-- Avtomatik il yenilənməsi üçün JS istifadə oluna bilər --&gt;</span>
+        <span class="t-tag">&lt;p&gt;</span>&copy; 2026 ZeroToCoder<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_colors",
+                title: "HTML Colors",
+                meta: "v1.0 • 15 MIN",
+                desc: "Veb-dizaynda rənglər sadəcə estetik deyil, həm də istifadəçi təcrübəsini (UX) idarə edən əsas amildir. HTML və CSS-də rəngləri təyin etmək üçün brauzerlərin başa düşdüyü bir neçə fərqli metod mövcuddur. Bu metodları bilmək, bir proqramçıya milyonlarla rəng tonu arasında dəqiq seçim etmək imkanı verir. <br><br> <b>1. Rəng Adları (Color Names)</b> <br> Ən sadə üsuldur. HTML standartlarına görə 140-dan çox standart rəng adı (məsələn: Red, Blue, Green, Tomato, SlateBlue, Violet və s.) birbaşa dəstəklənir. <br> • <b>Məhdudiyyəti:</b> Bu üsulla rəngin xüsusi tonlarını (məsələn, bir az daha tünd və ya bir az daha açıq) seçmək mümkün deyil. <br><br> <b>2. RGB Rəng Modeli (Red, Green, Blue)</b> <br> Kompyuter ekranları rəngləri üç əsas işıq rənginin (Qırmızı, Yaşıl, Mavi) birləşməsi ilə yaradır. <br> • <b>Sintaksis:</b> rgb(red, green, blue) <br> • <b>Dəyər Aralığı:</b> Hər bir rəng 0-dan 255-ə qədər dəyər ala bilər. <br> - rgb(255, 0, 0) – Tam qırmızı. <br> - rgb(0, 0, 0) – Qara (bütün işıqlar sönülüdür). <br> - rgb(255, 255, 255) – Ağ (bütün işıqlar maksimumdadır). <br><br> <b>3. HEX Kodları (Hexadecimal)</b> <br> Peşəkar veb-tərtibatçıların ən çox istifadə etdiyi üsuldur. RGB modelinin 16-lıq say sistemindəki qarşılığıdır. <br> • <b>Sintaksis:</b> #RRGGBB <br> • <b>Məntiq:</b> Hər iki simvol bir rəngi təmsil edir (00-dan FF-ə qədər). <br> - #FF0000 – Qırmızı. <br> - #00FF00 – Yaşıl. <br> - #0000FF – Mavi. <br> • <b>Üstünlüyü:</b> Daha qısa yazılır və dizayn proqramlarından (Photoshop, Figma) birbaşa kopyalana bilir. <br><br> <b>4. RGBA (Şəffaflıq Əlavəsi)</b> <br> RGB modelinə bənzəyir, lakin sonunda dördüncü bir parametr — <b>Alpha</b> gəlir. <br> • <b>Sintaksis:</b> rgba(red, green, blue, alpha) <br> • <b>Alpha dəyəri:</b> 0.0 (tam şəffaf) ilə 1.0 (tam qeyri-şəffaf) arasında dəyişir. Məsələn, rgba(0, 0, 0, 0.5) yarı-şəffaf qara rəng yaradır. <br><br> <b>5. HSL Modeli (Hue, Saturation, Lightness)</b> <br> Rəngi daha insani şəkildə təsvir edir: <br> • <b>Hue (Çalar):</b> 0-360 dərəcə arası rəng çarxındakı yer. <br> • <b>Saturation (Doyğunluq):</b> 0% (boz) ilə 100% (tam canlı) arası. <br> • <b>Lightness (Parlaqlıq):</b> 0% (qara) ilə 100% (ağ) arası. <br><br> <b>7. Dərsin Sonu: Professional Rəng Sistemləri Nümunəsi</b> <br> Aşağıdakı kodda fərqli rəng təyin etmə metodlarının bir səhifədə necə istifadə olunduğunu və vizual fərqlərini görə bilərsiniz. Bu nümunə rənglərin professional səviyyədə idarə olunmasını nümayiş etdirir:",
+                info: [
+                    { h: "HEX (#RRGGBB)", p: "Peşəkar dizayn üçün ən dəqiq rəng təyini metodudur." },
+                    { h: "RGB (R, G, B)", p: "Rənglərin rəqəmsal kombinasiyası ilə yaradılan modeldir." },
+                    { h: "RGBA", p: "Rənglərə 0.0 ilə 1.0 arası şəffaflıq effekti verir." },
+                    { h: "Standard Names", p: "Sürətli kodlaşdırma üçün istifadə olunan hazır rəng adlarıdır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Professional Rəng Sistemləri<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body</span> <span class="t-attr">style=</span><span class="t-str">"background-color: #f4f4f4; font-family: sans-serif;"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-com">&lt;!-- Rəng adı ilə başlığı rəngləndiririk --&gt;</span>
+    <span class="t-tag">&lt;h1</span> <span class="t-attr">style=</span><span class="t-str">"color: Tomato;"</span><span class="t-tag">&gt;</span>HTML Rəng Dünyası<span class="t-tag">&lt;/h1&gt;</span>
+
+    <span class="t-com">&lt;!-- HEX kodu ilə fon rəngi veririk --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">style=</span><span class="t-str">"background-color: #2c3e50; color: white; padding: 20px;"</span><span class="t-tag">&gt;</span>
+        Bu blok HEX (#2c3e50) rəng kodu ilə rənglənmişdir.
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-tag">&lt;br&gt;</span>
+
+    <span class="t-com">&lt;!-- RGB modeli ilə rəng təyini --&gt;</span>
+    <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"background-color: rgb(255, 165, 0);"</span><span class="t-tag">&gt;</span>
+        Bu paraqraf RGB(255, 165, 0) rəngindədir.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-com">&lt;!-- RGBA ilə şəffaflıq effekti --&gt;</span>
+    <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"background-color: rgba(0, 128, 0, 0.3); padding: 10px;"</span><span class="t-tag">&gt;</span>
+        Bu yaşıl rəng 30% şəffaflığa malikdir.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_styles_css",
+                title: "HTML Styles - CSS",
+                meta: "v1.0 • 25 MIN",
+                desc: "HTML veb-səhifənin skeletini (strukturunu) yaradırsa, CSS (Cascading Style Sheets) həmin skeletin üzərinə dizayn, rəng və estetika əlavə edir. CSS brauzerə elementlərin ekranda necə görünməli olduğunu (ölçü, rəng, yerləşmə, şrift və s.) diktə edir. HTML daxilində CSS kodlarını tətbiq etməyin üç əsas metodu mövcuddur. Hər bir metodun öz istifadə yeri, üstünlükləri və professional standartları var. <br><br> <b>1. Inline CSS (Sətirdaxili Stil)</b> <br> Bu metodda stil qaydaları birbaşa HTML elementinin daxilində style atributu vasitəsilə yazılır. <br> • <b>İstifadə Məqsədi:</b> Adətən tək bir elementə sürətli və xüsusi bir vizual effekt vermək lazım olduqda istifadə olunur. <br> • <b>Sintaksis:</b> &lt;element style=\"property:value;\"&gt; <br> • <b>Mənfi cəhəti:</b> Kod çoxaldıqca sənədi qarışdırır, idarəetməni çətinləşdirir və eyni stili başqa elementlərə tətbiq etmək üçün kodu təkrar-təkrar yazmaq məcburiyyəti yaradır. Professional layihələrdə məcbur qalmadıqca istifadə edilməməlidir. <br><br> <b>2. Internal CSS (Daxili Stil)</b> <br> CSS kodları HTML sənədinin &lt;head&gt; bölməsində, &lt;style&gt; teqləri arasında xüsusi blok şəklində yazılır. <br> • <b>İstifadə Məqsədi:</b> Tək bir HTML səhifəsi üçün unikal və ümumi dizayn qaydaları yaratmaq istədikdə istifadə olunur. <br> • <b>Üstünlüyü:</b> Həmin səhifədəki bütün eyni tipli elementləri (məsələn, bütün p teqlərini) bir yerdən idarə etməyə imkan verir. <br><br> <b>3. External CSS (Xarici Stil)</b> <br> Bu, müasir veb-tərtibatda ən professional və ən geniş yayılmış metoddur. CSS kodları tamamilə ayrı bir faylda (məsələn: style.css adında) yazılır və HTML səhifəsinə &lt;link&gt; teqi vasitəsilə birləşdirilir. <br> • <b>İstifadə Məqsədi:</b> Çoxsaylı səhifələrdən ibarət olan böyük layihələrdə (məsələn, sənin ZeroToCoder ensiklopediyan kimi) istifadə olunur. <br> • <b>Üstünlüyü:</b> Bir CSS faylını dəyişməklə bütün saytın (yüzlərlə səhifənin) görünüşünü eyni anda dəyişmək mümkündür. Kodlar daha təmiz, nizamlı və oxunaqlı qalır. <br> • <b>Sintaksis:</b> &lt;link rel=\"stylesheet\" href=\"style.css\"&gt; <br><br> <b>4. Əsas CSS Xüsusiyyətləri (Properties)</b> <br> CSS vasitəsilə ən çox idarə olunan xüsusiyyətlər bunlardır: <br> • <b>color:</b> Mətnin rəngini təyin edir. <br> • <b>font-family:</b> İstifadə olunacaq şrift tipini seçir. <br> • <b>font-size:</b> Mətnin ölçüsünü müəyyən edir. <br> • <b>background-color:</b> Elementin arxa fon rəngini təyin edir. <br> • <b>border:</b> Elementin ətrafına çərçivə əlavə edir. <br> • <b>padding:</b> Mətn ilə çərçivə arasındakı daxili boşluğu tənzimləyir. <br> • <b>margin:</b> Elementin digər elementlərlə arasındakı xarici boşluğu müəyyən edir. <br><br> <b>Dərsin Sonu: Professional CSS İnteqrasiyası Nümunəsi</b> <br> Aşağıdakı kodda HTML daxilində CSS-in daxili (internal) metodla necə istifadə olunduğunu və fərqli vizual xüsusiyyətlərin tətbiqini görə bilərsiniz:",
+                info: [
+                    { h: "Inline", p: "style atributu ilə birbaşa teq daxilində yazılır." },
+                    { h: "Internal", p: "head daxilində style teqləri ilə tətbiq olunur." },
+                    { h: "External", p: "Ayrı bir .css faylı link teqi ilə qoşulur (ən ideal yol)." },
+                    { h: "Sintaksis", p: "Selektor { xüsusiyyət: dəyər; } formatında yazılır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>CSS İnteqrasiya Yolları<span class="t-tag">&lt;/title&gt;</span>
+    
+    <span class="t-com">&lt;!-- 2. Internal CSS Nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;style&gt;</span>
+        <span class="t-attr">body</span> { 
+            <span class="t-str">background-color: #f0f0f0;</span> 
+            <span class="t-str">font-family: Arial, sans-serif;</span>
+        }
+        <span class="t-attr">h1</span> { 
+            <span class="t-str">color: darkblue;</span> 
+            <span class="t-str">text-align: center;</span>
+        }
+        <span class="t-attr">.box</span> { 
+            <span class="t-str">border: 2px solid black;</span> 
+            <span class="t-str">padding: 15px;</span> 
+            <span class="t-str">margin: 10px;</span>
+        }
+    <span class="t-tag">&lt;/style&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>CSS Mövzusuna Giriş<span class="t-tag">&lt;/h1&gt;</span>
+
+    <span class="t-com">&lt;!-- 1. Inline CSS Nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;p</span> <span class="t-attr">style=</span><span class="t-str">"color: red; font-weight: bold;"</span><span class="t-tag">&gt;</span>Bu yazı inline CSS ilə qırmızıdır.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"box"</span><span class="t-tag">&gt;</span>
+        Bu blok daxili (internal) CSS ilə formalaşdırılmışdır.
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-com">&lt;!-- 3. External CSS Qeydi (Xəyali link) --&gt;</span>
+    <span class="t-com">&lt;!-- &lt;link rel="stylesheet" href="style.css"&gt; --&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_links",
+                title: "HTML Links",
+                meta: "v1.0 • 25 MIN",
+                desc: "HTML linkləri (hiperlinklər) veb-səhifənin ən dinamik elementləridir. Onlar istifadəçiyə bir sənəddən digərinə, bir saytdan başqa sayta və ya eyni səhifə daxilində fərqli bölmələrə keçid etmək imkanı verir. Linklər internetin <q>yol xəritəsi</q> rolunu oynayır. <br><br> <b>1. Linkin Əsas Sintaksisi: &lt;a&gt; Teqi</b> <br> HTML-də linkləri &lt;a&gt; (anchor - lövbər) teqi vasitəsilə yaradılır. Bu teqin ən vacib atributu href (hyperlink reference) atributudur ki, bu da keçid ediləcək ünvanı göstərir. <br> • <b>Sintaksis:</b> &lt;a href=\"url\"&gt;Link mətni&lt;/a&gt; <br> • <b>Xüsusiyyəti:</b> Link mətni istifadəçinin klikləyə biləcəyi görünən hissədir. Standart olaraq brauzerlərdə linklər altı xətli və göy rəngdə görünür. <br><br> <b>2. Keçid Ünvanlarının Tipləri</b> <br> Proqramçılar linkləri iki əsas formada təyin edirlər: <br> • <b>Mütləq URL (Absolute URL):</b> Tam veb-ünvanı göstərir (məsələn: https://www.google.com). Adətən kənar saytlara keçid üçün istifadə olunur. <br> • <b>Nisbi URL (Relative URL):</b> Cari sayt daxilindəki faylın yolunu göstərir (məsələn: contact.html). Saytdaxili səhifələr arasında keçid üçün ən ideal yoldur. <br><br> <b>3. target Atributu: Linkin Harada Açılması</b> <br> Linkin yeni pəncərədə və ya cari tabda açılmasını idarə etmək üçün target atributundan istifadə olunur: <br> • <b>_self (Standart):</b> Linki eyni pəncərədə/tabda açır. <br> • <b>_blank:</b> Linki tamamilə yeni tabda və ya pəncərədə açır. (Xarici saytlara link verərkən istifadəçini öz saytınızda saxlamaq üçün çox faydalıdır). <br> • <b>_parent:</b> Linki ana çərçivədə (parent frame) açır. <br> • <b>_top:</b> Linki pəncərənin ən üst hissəsində (bütün çərçivələri silərək) açır. <br><br> <b>4. Linklərin Vəziyyətləri (States)</b> <br> Brauzerlər linkləri istifadəçinin hərəkətinə görə dörd fərqli vəziyyətdə göstərir: <br> 1. <b>Unvisited (Ziyarət edilməmiş):</b> Standart göy rəng. <br> 2. <b>Visited (Ziyarət edilmiş):</b> İstifadəçi artıq bu linkə klikləyibsə, adətən bənövşəyi görünür. <br> 3. <b>Hover (Üzərinə gəldikdə):</b> İstifadəçi mausu linkin üstünə gətirdikdə rəng və ya forma dəyişə bilər. <br> 4. <b>Active (Aktiv):</b> Linkə klikləndiyi həmin an (saniyənin bir hissəsi) görünən vəziyyət. <br><br> <b>5. Şəkil Linklər və Düymələr</b> <br> Link təkcə mətn olmaq məcburiyyətində deyil. Siz bir şəkli də linkə çevirə bilərsiniz. Bunun üçün &lt;a&gt; teqinin içərisinə &lt;img&gt; teqi yerləşdirmək kifayətdir. <br> • <b>Nümunə:</b> &lt;a href=\"home.html\"&gt;&lt;img src=\"logo.png\"&gt;&lt;/a&gt; <br><br> <b>6. Elektron Poçt (Email) Linkləri</b> <br> İstifadəçinin birbaşa sizə email yazması üçün xüsusi link tipi mövcuddur. href hissəsinə mailto: prefiksi əlavə olunur: <br> • <b>Sintaksis:</b> &lt;a href=\"mailto:info@zerotocoder.com\"&gt;Bizə yazın&lt;/a&gt; <br><br> <b>7. Bookmark (Səhifədaxili Keçid)</b> <br> Çox uzun səhifələrdə istifadəçini səhifənin aşağısındakı bir bölməyə göndərmək üçün id atributundan istifadə olunur: <br> 1. Hədəf elementə id verilir: &lt;h2 id=\"bolme1\"&gt;Mövzu 1&lt;/h2&gt; <br> 2. Link həmin id-yə yönləndirilir: &lt;a href=\"#bolme1\"&gt;Mövzu 1-ə get&lt;/a&gt; <br><br> <b>Dərsin Sonu: Professional Link Tətbiqi Nümunəsi</b> <br> Aşağıdakı kodda müxtəlif link tiplərinin (mütləq, nisbi, şəkil link və bookmark) professional səviyyədə necə istifadə edildiyini görə bilərsiniz. Bu nümunə naviqasiya strukturu qurmaq üçün mükəmməl bazadır:",
+                info: [
+                    { h: "a href", p: "Link yaratmaq üçün istifadə olunan əsas teq və atributdur." },
+                    { h: "target=\"_blank\"", p: "Linki yeni pəncərədə açmaq üçün istifadə olunur." },
+                    { h: "mailto:", p: "E-poçt ünvanına birbaşa keçid yaradır." },
+                    { h: "Internal Links", p: "Saytın daxili faylları arasında keçid üçün nisbi yollar istifadə edir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Link və Naviqasiya Sistemi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>Əsas Menyu<span class="t-tag">&lt;/h1&gt;</span>
+
+    <span class="t-com">&lt;!-- Xarici sayta mütləq link --&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Daha çox məlumat üçün 
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://www.w3schools.com"</span> <span class="t-attr">target=</span><span class="t-str">"_blank"</span><span class="t-tag">&gt;</span>W3Schools<span class="t-tag">&lt;/a&gt;</span> saytına gedin.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-com">&lt;!-- Saytdaxili nisbi link --&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"contact.html"</span><span class="t-tag">&gt;</span>Bizimlə əlaqə saxlayın<span class="t-tag">&lt;/a&gt;</span>
+    <span class="t-p">&lt;/p&gt;</span>
+
+    <span class="t-com">&lt;!-- Şəkil link nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://google.com"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"search-icon.png"</span> <span class="t-attr">alt=</span><span class="t-str">"Google"</span> <span class="t-attr">style=</span><span class="t-str">"width:42px;height:42px;"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/a&gt;</span>
+
+    <span class="t-com">&lt;!-- Email linki --&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bizə mail yazın: 
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"mailto:admin@zerotocoder.com"</span><span class="t-tag">&gt;</span>admin@zerotocoder.com<span class="t-tag">&lt;/a&gt;</span>
+    <span class="t-tag">&lt;/p&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_images",
+                title: "HTML Images",
+                meta: "v1.0 • 35 MIN",
+                desc: "Veb-səhifələrdə şəkillər istifadəçi təcrübəsini artırmaq və məlumatı daha vizual çatdırmaq üçün əvəzolunmazdır. Müasir veb-tərtibatda şəkillər təkcə &lt;img&gt; teqi ilə bitmir; buraya performans, uyğunlaşma (responsiveness) və interaktivlik də daxildir. <br><br> <b>1. Şəkillərin Əsas Sintaksisi: &lt;img&gt; Teqi</b> <br> HTML-də şəkillər boş (empty) teq olan &lt;img&gt; ilə yaradılır, yəni onun bağlanış teqi yoxdur. <br> • <b>src (source):</b> Şəklin ünvanını (yolunu) göstərir. <br> • <b>alt (alternate text):</b> Şəkil yüklənmədikdə və ya görmə məhdudiyyətli şəxslər üçün ekran oxuyucuları tərəfindən oxunan mətndir. SEO üçün kritikdir. <br> • <b>Ölçülər:</b> width və height atributları ilə şəklin ölçüləri təyin olunur (adətən piksellə). <br><br> <b>2. Image Maps (Şəkil Xəritələri)</b> <br> Şəkil xəritələri bir şəkil üzərində müxtəlif kliklənə bilən sahələr yaratmağa imkan verir. Məsələn, bir dünya xəritəsində hər ölkəyə ayrı link vermək olar. <br> • <b>&lt;map&gt; teqi:</b> Xəritəni təyin edir. <br> • <b>usemap atributu:</b> Şəkli xəritə ilə əlaqələndirir (məsələn: usemap=\"#mapname\"). <br> • <b>&lt;area&gt; teqi:</b> Kliklənə bilən sahənin formasını (rect, circle, poly) və koordinatlarını təyin edir. <br><br> <b>3. Background Images (Arxa Fon Şəkilləri)</b> <br> Şəkillər təkcə məzmun deyil, həm də dizayn elementi kimi istifadə olunur. HTML elementlərinə CSS vasitəsilə arxa fon şəkilləri vermək mümkündür. <br> • <b>background-image:</b> Şəkli təyin edir. <br> • <b>background-repeat:</b> Şəklin təkrarlanmasını idarə edir (no-repeat, repeat-x, repeat-y). <br> • <b>background-size:</b> Şəklin fonu tam örtməsini (cover) və ya sığmasını (contain) tənzimləyir. <br> • <b>background-attachment:</b> Şəkil səhifə ilə birgə hərəkət etsin (scroll), yoxsa sabit qalsın (fixed) – bu, professional dərinlik hissi yaradır. <br><br> <b>4. The &lt;picture&gt; Elementi (Responsive Images)</b> <br> Müasir dünyada insanlar sayta həm kompyuterdən, həm də telefondan girirlər. &lt;picture&gt; elementi brauzerə cihazın ölçüsünə uyğun ən optimal şəkli seçmək imkanı verir. <br> • <b>Məqsəd:</b> Mobil istifadəçilərə kiçik ölçülü, kompyuter istifadəçilərinə isə yüksək keyfiyyətli şəkillər göndərməklə trafika qənaət etmək. <br> • <b>&lt;source&gt; teqi:</b> Müəyyən genişliklər üçün (media atributu) fərqli şəkil yolları təklif edir. <br><br> <b>5. Şəkil Formatları və Performans</b> <br> • <b>APNG/GIF:</b> Animasiyalı şəkillər üçün. <br> • <b>JPEG/JPG:</b> Fotoşəkillər üçün ən yaxşısı. <br> • <b>PNG:</b> Şəffaf fonlu şəkillər (məsələn, loqolar) üçün. <br> • <b>SVG:</b> Vektor qrafikası (miqyaslandıqda keyfiyyət itmir). <br> • <b>WebP:</b> Google tərəfindən yaradılmış, yüksək sıxılma və keyfiyyət təqdim edən müasir format. <br><br> <b>Dərsin Sonu: Professional Şəkil İdarəetmə Nümunəsi</b> <br> Aşağıdakı koda diqqət yetir: burada həm klassik şəkil, həm şəkil xəritəsi, həm də &lt;picture&gt; elementinin tətbiqi bir yerdə toplanıb:",
+                info: [
+                    { h: "src & alt", p: "Şəklin ünvanı və əlçatanlıq üçün vacib olan alternativ mətn." },
+                    { h: "usemap", p: "Şəkli kliklənə bilən bir xəritəyə çevirir." },
+                    { h: "picture", p: "Cihazın ölçüsünə uyğun fərqli şəkillər göstərmək üçün istifadə olunur." },
+                    { h: "background-size", p: "CSS-də şəklin arxa fonu necə örtəcəyini müəyyən edir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Professional Şəkil İdarəetməsi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Responsive Picture Elementi --&gt;</span>
+    <span class="t-tag">&lt;picture&gt;</span>
+        <span class="t-tag">&lt;source</span> <span class="t-attr">media=</span><span class="t-str">"(min-width: 650px)"</span> <span class="t-attr">srcset=</span><span class="t-str">"large-img.jpg"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;source</span> <span class="t-attr">media=</span><span class="t-str">"(min-width: 465px)"</span> <span class="t-attr">srcset=</span><span class="t-str">"medium-img.jpg"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"small-img.jpg"</span> <span class="t-attr">alt=</span><span class="t-str">"Responsive Image"</span> <span class="t-attr">style=</span><span class="t-str">"width:auto;"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/picture&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Şəkil Xəritəsi Nümunəsi<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"planets.gif"</span> <span class="t-attr">width=</span><span class="t-str">"145"</span> <span class="t-attr">height=</span><span class="t-str">"126"</span> <span class="t-attr">alt=</span><span class="t-str">"Planets"</span> <span class="t-attr">usemap=</span><span class="t-str">"#planetmap"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-tag">&lt;map</span> <span class="t-attr">name=</span><span class="t-str">"planetmap"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;area</span> <span class="t-attr">shape=</span><span class="t-str">"rect"</span> <span class="t-attr">coords=</span><span class="t-str">"0,0,82,126"</span> <span class="t-attr">alt=</span><span class="t-str">"Sun"</span> <span class="t-attr">href=</span><span class="t-str">"sun.htm"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;area</span> <span class="t-attr">shape=</span><span class="t-str">"circle"</span> <span class="t-attr">coords=</span><span class="t-str">"90,58,3"</span> <span class="t-attr">alt=</span><span class="t-str">"Mercury"</span> <span class="t-attr">href=</span><span class="t-str">"mercur.htm"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/map&gt;</span>
+
+    <span class="t-com">&lt;!-- CSS ilə Background Image (Inline Style nümunəsi) --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">style=</span><span class="t-str">"background-image: url('bg.jpg'); height: 200px; background-size: cover;"</span><span class="t-tag">&gt;</span>
+        Arxa fonu şəkil olan blok
+    <span class="t-tag">&lt;/div&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_favicon",
+                title: "HTML Favicon",
+                meta: "v1.0 • 15 MIN",
+                desc: "Favicon (Favorite Icon sözünün qısaltması) brauzer tablarında, əlfəcinlər (bookmarks) siyahısında və axtarış nəticələrində sayt adının yanında görünən kiçik şəkildir. Bu ikon saytın vizual kimliyini tamamlayır və istifadəçilərin çoxsaylı tablar arasında sizin saytınızı dərhal tanımasına kömək edir. <br><br> <b>1. Favicon Niyə Vacibdir?</b> <br> • <b>Brend Tanınması:</b> Loqonun tabda görünməsi brendin yadda qalmasını təmin edir. <br> • <b>İstifadəçi Təcrübəsi (UX):</b> İstifadəçi çoxsaylı tablar açanda, mətnlər görünməsə belə, ikon vasitəsilə sənin saytını tapa bilir. <br> • <b>Peşəkarlıq:</b> Faviconu olmayan sayt çox vaxt tamamlanmamış və ya etibarsız təsiri bağışlayır. <br><br> <b>2. Dəstəklənən Fayl Formatları</b> <br> Favicon üçün müxtəlif formatlar istifadə oluna bilər: <br> • <b>ICO:</b> Klassik formatdır, bütün brauzerlərdə işləyir. <br> • <b>PNG:</b> Müasir və ən çox istifadə olunan formatdır. <br> • <b>SVG:</b> Vektor formatıdır, keyfiyyəti itmir. <br> • <b>GIF:</b> Animasiyalı ikonlar üçün istifadə olunur. <br><br> <b>3. Faviconun HTML-ə Əlavə Edilməsi</b> <br> Faviconu sayta əlavə etmək üçün HTML sənədinin &lt;head&gt; bölməsində &lt;link&gt; teqindən istifadə olunur. <br> • <b>Sintaksis:</b> &lt;link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"&gt; <br><br> <b>4. Standart Ölçü Qaydaları</b> <br> Faviconlar kiçik sahədə göründüyü üçün dizaynı sadə olmalıdır. Əsas ölçülər bunlardır: <br> • <b>16x16 px:</b> Brauzer tabları üçün standart. <br> • <b>32x32 px:</b> Əlfəcinlər üçün. <br> • <b>180x180 px:</b> Apple cihazlarının ana ekranı üçün (apple-touch-icon). <br><br> <b>5. Favicon-un Yerləşdirilməsi</b> <br> Professional yanaşma budur ki, favicon faylı saytın kök (root) qovluğunda yerləşsin. Əgər brauzer HTML-də heç bir link tapmasa, avtomatik olaraq saytın ana qovluğunda favicon.ico faylını axtaracaq. <br><br> <b>Dərsin Sonu: Professional Favicon Tətbiqi Nümunəsi</b> <br> Aşağıdakı kodda faviconun həm klassik, həm də müasir cihazlar üçün necə təyin edildiyini görə bilərsiniz:",
+                info: [
+                    { h: "rel=\"icon\"", p: "Elementin bir ikon olduğunu brauzerə bildirir." },
+                    { h: "type", p: "Şəkil faylının formatını (ico, png, svg) təyin edir." },
+                    { h: "apple-touch-icon", p: "iOS cihazlarında ana ekrana əlavə edilən ikon ölçüsüdür." },
+                    { h: "Root Folder", p: "Favicon-un ana qovluqda olması tapılma ehtimalını artırır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>ZeroToCoder - Favicon Dərsi<span class="t-tag">&lt;/title&gt;</span>
+
+    <span class="t-com">&lt;!-- Standart Favicon (ICO formatı) --&gt;</span>
+    <span class="t-tag">&lt;link</span> <span class="t-attr">rel=</span><span class="t-str">"icon"</span> <span class="t-attr">type=</span><span class="t-str">"image/x-icon"</span> <span class="t-attr">href=</span><span class="t-str">"favicon.ico"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-com">&lt;!-- Müasir Brauzerlər üçün PNG formatı --&gt;</span>
+    <span class="t-tag">&lt;link</span> <span class="t-attr">rel=</span><span class="t-str">"icon"</span> <span class="t-attr">type=</span><span class="t-str">"image/png"</span> <span class="t-attr">href=</span><span class="t-str">"assets/img/favicon-32x32.png"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-com">&lt;!-- iPhone və iPad-lər üçün xüsusi ikon --&gt;</span>
+    <span class="t-tag">&lt;link</span> <span class="t-attr">rel=</span><span class="t-str">"apple-touch-icon"</span> <span class="t-attr">href=</span><span class="t-str">"apple-icon-180x180.png"</span><span class="t-tag">&gt;</span>
+
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Favicon İndi Hazırdır!<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Brauzer tabına baxaraq loqonun göründüyünü yoxlaya bilərsiniz.<span class="t-tag">&lt;/p&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_page_title",
+                title: "HTML Page Title",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML-də &lt;title&gt; elementi səhifənin məzmununu bir cümlə ilə ifadə edən ən vacib metadata elementidir. Bu element brauzerin yuxarı hissəsində (tabda) görünür və axtarış motorlarına (Google, Bing və s.) səhifənin nə haqqında olduğunu izah edir. <br><br> <b>1. &lt;title&gt; Elementinin Əsas Funksiyaları</b> <br> • <b>Brauzer Tabları:</b> İstifadəçi çoxsaylı tablar açdıqda, səhifənin adını oradan oxuyur. <br> • <b>Axtarış Motoru Nəticələri (SERP):</b> Google-da bir şey axtaranda qarşınıza çıxan böyük göy rəngli linklər məhz &lt;title&gt; teqindən götürülür. <br> • <b>Əlfəcinlər (Bookmarks):</b> Səhifəni yadda saxladıqda, brauzer avtomatik olaraq bu başlığı ad kimi təklif edir. <br><br> <b>2. &lt;title&gt; Yazmağın Qızıl Qaydaları</b> <br> • <b>Uzunluq:</b> Başlıq çox uzun olmamalıdır (təxminən 50-60 simvol). Əks halda Google onu kəsəcək və <q>...</q> şəklində göstərəcək. <br> • <b>Açar Sözlər:</b> Səhifənin əsas mövzusuna aid sözlər başlığın əvvəlində gəlməlidir. <br> • <b>Unikallıq:</b> Saytınızdakı hər bir səhifənin özünəməxsus başlığı olmalıdır. Bütün səhifələrə eyni adı vermək SEO üçün zərərlidir. <br> • <b>Brendləşmə:</b> Başlığın sonuna saytın adını əlavə etmək (məsələn: <q>HTML Dərsləri - ZeroToCoder</q>) peşəkarlıqdır. <br><br> <b>3. HTML Strukturunda Yeri</b> <br> &lt;title&gt; elementi mütləq şəkildə &lt;head&gt; teqinin daxilində yerləşməlidir. HTML standartlarına görə, bir sənəddə yalnız bir ədəd &lt;title&gt; teqi ola bilər. <br> • <b>Sintaksis:</b> &lt;title&gt;Səhifənin Başlığı Buraya Yazılır&lt;/title&gt; <br><br> <b>4. SEO üçün Başlıq Optimizasiyası</b> <br> Google botları saytı indeksləyərkən ilk olaraq başlığa baxır. Başlıq cəlbedici olmalıdır ki, insanlar ona klikləsin (CTR - Click Through Rate). <br><br> <b>5. Səhifə Başlığı və Favicon Əlaqəsi</b> <br> Professional dizaynda Favicon və Başlıq bir-birini tamamlayır. Favicon vizual ikon, Başlıq isə mətndir. İkisi bir yerdə brauzer tabında saytın tam kimliyini formalaşdırır. <br><br> <b>Dərsin Sonu: Professional Səhifə Başlığı Nümunəsi</b> <br> Aşağıdakı koda diqqət yetir: burada həm düzgün başlıq təyini, həm də onun digər meta məlumatlarla əlaqəsi göstərilib. Bu kod strukturu sənin ensiklopediyanın Google-da necə görünəcəyini müəyyən edir:",
+                info: [
+                    { h: "Title Tag", p: "Səhifənin adını təyin edən və SEO üçün ən vacib olan element." },
+                    { h: "Head Section", p: "Title elementi mütləq head bölməsinin daxilində yazılmalıdır." },
+                    { h: "Character Limit", p: "Effektiv başlıqlar adətən 50-60 simvoldan çox olmamalıdır." },
+                    { h: "CTR", p: "Cəlbedici başlıqlar insanların axtarış nəticələrində saytınıza daha çox klikləməsini təmin edir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    
+    <span class="t-com">&lt;!-- Düzgün və SEO uyğun başlıq --&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Styles və CSS Dərsləri - ZeroToCoder<span class="t-tag">&lt;/title&gt;</span>
+
+    <span class="t-com">&lt;!-- Başlıqla birlikdə görünən favicon --&gt;</span>
+    <span class="t-tag">&lt;link</span> <span class="t-attr">rel=</span><span class="t-str">"icon"</span> <span class="t-attr">href=</span><span class="t-str">"favicon.ico"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Səhifə Başlığı Mövzusu<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Brauzerin yuxarı tabına baxın, orada təyin etdiyimiz başlığı görəcəksiniz.<span class="t-tag">&lt;/p&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_tables",
+                title: "HTML Tables",
+                meta: "v1.2 • 50 MIN",
+                desc: "HTML cədvəlləri məlumatları sətirlər və sütunlar şəklində nizamlı şəkildə təqdim etmək üçün istifadə olunur. Müasir veb-tərtibatda cədvəllər statistikalar, qiymət siyahıları və mürəkkəb data analizləri üçün ən ideal vasitədir. <br><br> <b>1. Cədvəlin Əsas Struktur Elementləri</b> <br> Bir HTML cədvəli bir neçə iyerarxik teqin birləşməsindən yaranır: <br> • <b>&lt;table&gt;:</b> Cədvəlin başladığını və bitdiyini bildirən ana konteynerdir. <br> • <b>&lt;tr&gt; (Table Row):</b> Cədvəlin hər bir üfüqi sətrini təyin edir. <br> • <b>&lt;th&gt; (Table Header):</b> Cədvəlin başlıq hüceyrəsidir. Brauzer tərəfindən avtomatik olaraq <b>qalın</b> və mərkəzdə göstərilir. <br> • <b>&lt;td&gt; (Table Data):</b> Cədvəlin standart məlumat hüceyrəsidir. <br><br> <b>2. Table Borders (Cədvəl Haşiyələri)</b> <br> Cədvəlin və hüceyrələrin kənarlarını bəlli etmək üçün CSS-in border xüsusiyyətindən istifadə olunur. <br> • <b>Border Collapse:</b> Standart olaraq hüceyrələrin hər birinin öz haşiyəsi olur (ikiqat xətt). border-collapse: collapse; komandası bu xətləri birləşdirərək tək və incə bir xətt yaradır. <br> • <b>Border Style:</b> Haşiyələr solid (düz), dotted (nöqtəli) və ya dashed (qırıq) ola bilər. <br><br> <b>3. Table Sizes (Cədvəl Ölçüləri)</b> <br> Cədvəlin və ya konkret bir sütunun ölçüsünü tənzimləmək üçün CSS width (en) və height (hündürlük) istifadə olunur. <br> • <b>Full Width:</b> Cədvəlin ekranı tam tutması üçün width: 100%; təyin edilir. <br> • <b>Specific Width:</b> Müəyyən bir sütuna (məsələn, <q>Adlar</q> sütununa) daha çox yer ayırmaq üçün həmin &lt;th&gt; və ya &lt;td&gt; elementinə xüsusi en verilir. <br><br> <b>4. Table Headers (Cədvəl Başlıqları)</b> <br> Başlıqlar təkcə ən üstdə olmaq məcburiyyətində deyil. <br> • <b>Vertical Headers:</b> Əgər başlıqların solda olmasını istəyirsinizsə, hər bir &lt;tr&gt;-in ilk elementini &lt;th&gt; edə bilərsiniz. <br> • <b>Alignment:</b> text-align vasitəsilə başlıqları sola, sağa və ya mərkəzə yönləndirmək olar. <br><br> <b>5. Padding & Spacing (Boşluqların İdarə Edilməsi)</b> <br> • <b>Padding:</b> Hüceyrənin daxilindəki mətnlə onun sərhədi arasındakı məsafədir. Bu, cədvəlin <q>nəfəs almasını</q> təmin edir. <br> • <b>Cell Spacing:</b> Hüceyrələr arasındakı məsafədir (müasir dizaynda adətən border-collapse istifadə edildiyi üçün bu sıfırlanır). <br><br> <b>6. Colspan & Rowspan (Hüceyrələrin Birləşdirilməsi)</b> <br> Bəzən bir hüceyrənin bir neçə sahəni əhatə etməsi lazımdır: <br> • <b>colspan:</b> Hüceyrəni üfüqi (sütunlar üzrə) birləşdirir. Məsələn, bir başlıq 3 sütuna aid ola bilər. <br> • <b>rowspan:</b> Hüceyrəni şaquli (sətrlər üzrə) birləşdirir. Məsələn, eyni kateqoriyaya aid bir neçə sətir tək bir hüceyrədə birləşə bilər. <br><br> <b>7. Table Styling (Cədvəl Dizaynı)</b> <br> Cədvəli daha oxunaqlı etmək üçün bu üsullardan istifadə olunur: <br> • <b>Zebra Stripes:</b> tr:nth-child(even) seçicisi ilə hər ikinci sətri fərqli rəngə boyayaraq oxunmanı asanlaşdırmaq. <br> • <b>Hover Effect:</b> Mausu sətrin üzərinə gətirdikdə rəngin dəyişməsi (tr:hover). <br> • <b>Background Color:</b> Müəyyən sətir və ya sütunlara xüsusi fon rəngi vermək. <br><br> <b>8. Table Colgroup (Sütun Qruplaşdırılması)</b> <br> &lt;colgroup&gt; teqi cədvəlin əvvəlində istifadə olunur və sütunları toplu şəkildə stilləndirməyə imkan verir. Hər bir sütun üçün ayrı-ayrılıqda CSS yazmaq əvəzinə, &lt;col&gt; teqi ilə sütunlara birbaşa stil (məsələn, arxa fon rəngi) tətbiq edilir. <br><br> <b>Dərsin Sonu: Professional Cədvəl Arxitekturası Nümunəsi</b> <br> Aşağıdakı kodda sən yuxarıda sadalanan bütün texnikaların (Colgroup, Colspan, Rowspan, Styling və s.) tətbiqini görəcəksən:",
+                info: [
+                    { h: "border-collapse", p: "Cədvəlin xətlərini birləşdirərək tək xətt halına gətirir." },
+                    { h: "colspan & rowspan", p: "Hüceyrələri üfüqi və ya şaquli şəkildə birləşdirmək üçün atributlar." },
+                    { h: "colgroup", p: "Sütunları qruplaşdıraraq onlara toplu stil tətbiq edir." },
+                    { h: "nth-child(even)", p: "Zebra effekti yaratmaq üçün istifadə olunan CSS seçicisi." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+<span class="t-tag">&lt;style&gt;</span>
+  <span class="t-attr">table</span> { <span class="t-str">width: 100%; border-collapse: collapse;</span> }
+  <span class="t-attr">th, td</span> { <span class="t-str">border: 1px solid #ddd; padding: 12px; text-align: center;</span> }
+  <span class="t-attr">tr:nth-child(even)</span> { <span class="t-str">background-color: #f9f9f9;</span> }
+  <span class="t-attr">tr:hover</span> { <span class="t-str">background-color: #f1f1f1;</span> }
+<span class="t-tag">&lt;/style&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+  <span class="t-tag">&lt;table&gt;</span>
+    <span class="t-tag">&lt;caption&gt;</span>Tələbə Qiymət Cədvəli<span class="t-tag">&lt;/caption&gt;</span>
+    <span class="t-tag">&lt;colgroup&gt;</span>
+      <span class="t-tag">&lt;col</span> <span class="t-attr">span=</span><span class="t-str">"1"</span> <span class="t-attr">style=</span><span class="t-str">"background-color: #eef;"</span><span class="t-tag">&gt;</span>
+      <span class="t-tag">&lt;col</span> <span class="t-attr">span=</span><span class="t-str">"2"</span> <span class="t-attr">style=</span><span class="t-str">"background-color: white;"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/colgroup&gt;</span>
+
+    <span class="t-tag">&lt;tr&gt;</span>
+      <span class="t-tag">&lt;th</span> <span class="t-attr">colspan=</span><span class="t-str">"3"</span><span class="t-tag">&gt;</span>İllik Hesabat<span class="t-tag">&lt;/th&gt;</span>
+    <span class="t-tag">&lt;/tr&gt;</span>
+    <span class="t-tag">&lt;tr&gt;</span>
+      <span class="t-tag">&lt;th&gt;</span>Ad<span class="t-tag">&lt;/th&gt;</span>
+      <span class="t-tag">&lt;th&gt;</span>Fənn<span class="t-tag">&lt;/th&gt;</span>
+      <span class="t-tag">&lt;th&gt;</span>Nəticə<span class="t-tag">&lt;/th&gt;</span>
+    <span class="t-tag">&lt;/tr&gt;</span>
+    <span class="t-tag">&lt;tr&gt;</span>
+      <span class="t-tag">&lt;td</span> <span class="t-attr">rowspan=</span><span class="t-str">"2"</span><span class="t-tag">&gt;</span>Emin<span class="t-tag">&lt;/td&gt;</span>
+      <span class="t-tag">&lt;td&gt;</span>Veb Proqramlaşdırma<span class="t-tag">&lt;/td&gt;</span>
+      <span class="t-tag">&lt;td&gt;</span>Əla<span class="t-tag">&lt;/td&gt;</span>
+    <span class="t-tr">&lt;/tr&gt;</span>
+    <span class="t-tag">&lt;tr&gt;</span>
+      <span class="t-tag">&lt;td&gt;</span>Alqoritm<span class="t-tag">&lt;/td&gt;</span>
+      <span class="t-tag">&lt;td&gt;</span>100<span class="t-tag">&lt;/td&gt;</span>
+    <span class="t-tag">&lt;/tr&gt;</span>
+  <span class="t-tag">&lt;/table&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_lists",
+                title: "HTML Lists",
+                meta: "v1.0 • 30 MIN",
+                desc: "HTML siyahıları bir-biri ilə əlaqəli olan məlumat qruplarını nizamlı və ya nizamsız şəkildə göstərmək üçün istifadə olunur. Siyahılar həm sadə mətnlər üçün, həm də mürəkkəb naviqasiya menyuları (Navbar) yaratmaq üçün proqramçıların ən çox müraciət etdiyi elementlərdəndir. <br><br> <b>1. Unordered Lists (Sırasız/Nişanlı Siyahılar)</b> <br> Məlumatların ardıcıllığı vacib olmadıqda istifadə olunur. Elementlərin qarşısında rəqəm deyil, xüsusi nişanlar (bullet points) görünür. <br> • <b>&lt;ul&gt;:</b> Siyahının başladığını bildirən ana teqdir. <br> • <b>&lt;li&gt;:</b> Siyahının hər bir elementini (List Item) təmsil edir. <br> • <b>list-style-type:</b> CSS vasitəsilə nişanların formasını dəyişmək olar: disc (dolu dairə - standart), circle (boş dairə), square (kvadrat) və ya none (nişanı tamamilə gizlətmək). <br><br> <b>2. Ordered Lists (Sıralı/Rəqəmli Siyahılar)</b> <br> Məlumatların müəyyən bir ardıcıllıqla (məsələn, yemək reseptləri, addımlar və ya reytinqlər) göstərilməsi lazım olduqda istifadə olunur. <br> • <b>&lt;ol&gt;:</b> Sıralı siyahının ana teqidir. <br> • <b>type atributu:</b> Sıralama növünü təyin edir: type=\"1\" (Rəqəmlər), type=\"A\" (Böyük hərflər), type=\"a\" (Kiçik hərflər), type=\"I\" (Böyük Roma rəqəmləri), type=\"i\" (Kiçik Roma rəqəmləri). <br> • <b>start atributu:</b> Siyahının hansı rəqəmdən başlayacağını təyin edir (məsələn: start=\"5\" yazdıqda siyahı 5-dən başlayır). <br> • <b>reversed:</b> Bu atribut siyahını tərs ardıcıllıqla (məsələn: 3, 2, 1) düzmək üçün istifadə olunur. <br><br> <b>3. Other Lists: Description Lists (Təsvir Siyahıları)</b> <br> Bu siyahı növü terminləri və onların xüsusi izahlarını göstərmək üçün istifadə olunur (Lüğət formatı kimi). <br> • <b>&lt;dl&gt;:</b> Description List (Siyahının özü). <br> • <b>&lt;dt&gt;:</b> Description Term (Termin, ad və ya başlıq). <br> • <b>&lt;dd&gt;:</b> Description Definition (Terminin izahı, təsviri və ya mətni). <br><br> <b>4. Nested Lists (İç-içə Siyahılar)</b> <br> Bir siyahı elementinin daxilində başqa bir siyahı yerləşdirmək mümkündür. Bu texnika çoxsəviyyəli menyular, alt-kateqoriyalar və ya mürəkkəb mövzu başlıqları yaratmaq üçün əvəzolunmazdır. Unutmayın ki, yeni siyahı mütləq &lt;li&gt; teqinin daxilində açılmalıdır. <br><br> <b>5. Siyahıların Dizaynı və Menyular</b> <br> Veb-saytlardakı demək olar ki, bütün naviqasiya menyuları əslində &lt;ul&gt; və &lt;li&gt; teqlərindən ibarətdir. CSS-də list-style-type: none; xüsusiyyəti ilə nişanları silirik və display: flex; komandası ilə şaquli siyahını üfüqi menyu (Navbar) halına gətiririk. <br><br> <b>Dərsin Sonu: Professional Siyahı Arxitekturası Nümunəsi</b> <br> Aşağıdakı koda diqqət yetir; burada həm sıralı, həm sırasız, həm də təsvir siyahılarının ən mürəkkəb və professional tətbiqi bir yerdə toplanıb. Bu nümunə sənin layihələrində struktur qurmaq üçün mükəmməl bazadır:",
+                info: [
+                    { h: "ul & li", p: "Sırasız siyahı və onun elementləri üçün istifadə olunur." },
+                    { h: "ol type & start", p: "Sıralı siyahının rəqəm növünü və hansı saydan başlayacağını təyin edir." },
+                    { h: "dl, dt, dd", p: "Terminlər və onların xüsusi təsvirlərini yaratmaq üçün istifadə olunur." },
+                    { h: "Navigation Menu", p: "Siyahılar veb-saytlarda naviqasiya menyularının qurulmasında əsas rol oynayır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Professional Siyahı və Menyu Struktur<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Unordered List nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;h2&gt;</span>Texnologiya Çantası<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;ul</span> <span class="t-attr">style=</span><span class="t-str">"list-style-type:circle;"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>HTML5<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>CSS3<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>JavaScript<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ul&gt;</span>
+
+    <span class="t-com">&lt;!-- Ordered List nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;h2&gt;</span>Dərs Planı (Roma Rəqəmləri ilə)<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;ol</span> <span class="t-attr">type=</span><span class="t-str">"I"</span> <span class="t-attr">start=</span><span class="t-str">"10"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>Giriş dərsi<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>Təcrübə mərhələsi<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ol&gt;</span>
+
+    <span class="t-com">&lt;!-- Description List nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;h2&gt;</span>Lüğət<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;dl&gt;</span>
+        <span class="t-tag">&lt;dt&gt;</span>Frontend<span class="t-tag">&lt;/dt&gt;</span>
+        <span class="t-tag">&lt;dd&gt;</span>Veb saytın istifadəçi tərəfindən görünən hissəsidir.<span class="t-tag">&lt;/dd&gt;</span>
+        <span class="t-dt">&lt;dt&gt;</span>Backend<span class="t-dt">&gt;</span>
+        <span class="t-tag">&lt;dd&gt;</span>Server və verilənlər bazası ilə əlaqəli olan hissədir.<span class="t-tag">&lt;/dd&gt;</span>
+    <span class="t-tag">&lt;/dl&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_block_inline",
+                title: "HTML Block & Inline",
+                meta: "v1.2 • 45 MIN",
+                desc: "HTML-də hər bir elementin brauzer tərəfindən necə göstəriləcəyini və səhifə düzümündə necə yer tutacağını təyin edən standart bir ekran davranışı vardır. Elementlər əsasən iki qrupa bölünür: Block-level (Blok səviyyəli) və Inline (Sətiriçi) elementlər. Bu fərqi dərindən bilmək, bir veb-tərtibatçının səhifəni düzgün strukturlaşdırması üçün ən vacib biliklərdən biridir. <br><br> <b>1. Block-level Elements (Blok Səviyyəli Elementlər)</b> <br> Blok səviyyəli elementlər səhifədə <q>ağır çəkili</q> komponentlər kimi davranırlar. <br> • <b>Həmişə Yeni Sətir:</b> Blok elementi hər zaman yeni bir sətirdən başlayır. <br> • <b>Tam Eni Tutma:</b> Blok elementi daxilindəki mətn nə qədər qısa olursa-olsun, o, mövcud olan bütün eni (100%) tutur. <br> • <b>Avtomatik Boşluqlar:</b> Brauzerlər adətən blok elementlərinin yuxarısına və aşağısına margin əlavə edir. <br> • <b>Konteyner Qabiliyyəti:</b> Blok elementləri öz daxilində həm digər blok elementlərini, həm də inline elementləri saxlaya bilər. <br> • <b>Nümunələr:</b> &lt;div&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;section&gt;, &lt;nav&gt;, &lt;footer&gt;, &lt;header&gt;. <br><br> <b>2. Inline Elements (Sətiriçi Elementlər)</b> <br> Inline elementləri daha <q>çevik</q> və <q>yüngül</q> elementlərdir. <br> • <b>Yeni Sətrə Keçmir:</b> Inline elementləri yeni bir sətirdən başlamır, digər elementlərlə eyni sətirdə yan-yana düzülürlər. <br> • <b>Yalnız Lazım Olan En:</b> Inline elementi yalnız daxilindəki məzmun nə qədərdirsə, o qədər en tutur. <br> • <b>Ölçü Məhdudiyyəti:</b> Inline elementlərinə CSS-də birbaşa width və height vermək adətən vizual dəyişikliyə səbəb olmur. <br> • <b>Məhdud Konteyner:</b> Inline elementlərinin daxilində blok səviyyəli element yerləşdirmək tövsiyə olunmur. <br> • <b>Nümunələr:</b> &lt;span&gt;, &lt;a&gt;, &lt;img&gt;, &lt;strong&gt;, &lt;b&gt;, &lt;em&gt;, &lt;i&gt;, &lt;button&gt;, &lt;input&gt;. <br><br> <b>3. &lt;div&gt; və &lt;span&gt;: Ən Çox İstifadə Olunan İki Vasitə</b> <br> • <b>&lt;div&gt; (Blok):</b> Saytın maketini (layout) qurmaq, böyük bölmələri qruplaşdırmaq üçün istifadə olunur. <br> • <b>&lt;span&gt; (Inline):</b> Mətnin içindəki kiçik bir hissəni seçmək və ya stil vermək üçün istifadə olunur. <br><br> <b>4. CSS ilə Ekran Davranışını Dəyişdirmək (display xüsusiyyəti)</b> <br> Heç bir element öz davranışına məhkum deyil. CSS-in display xüsusiyyəti vasitəsilə blok elementini inline halına (və ya əksinə) gətirmək mümkündür. Məsələn, display: inline-block; həm yan-yana durmağı, həm də ölçü verməyi təmin edir. <br><br> <b>Dərsin Sonu: Professional Block və Inline Tətbiqi Nümunəsi</b> <br> Aşağıdakı koda diqqət yetir; burada blok və inline elementlərin bir-biri ilə necə davrandığını və &lt;div&gt; ilə &lt;span&gt; arasındakı vizual fərqi aydın şəkildə görəcəksən. Bu kod strukturu sənin layihələrində düzgün düzüm yaratmaq üçün təməldir:",
+                info: [
+                    { h: "block level", p: "Həmişə yeni sətirdən başlayan və bütün eni tutan elementlərdir." },
+                    { h: "inline level", p: "Yalnız öz məzmunu qədər yer tutan və digərləri ilə yan-yana duran elementlərdir." },
+                    { h: "div & span", p: "Biri blok, digəri isə inline olan ən əsas qruplaşdırma teqləridir." },
+                    { h: "display property", p: "CSS vasitəsilə elementlərin bu davranışlarını dəyişmək mümkündür." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;style&gt;</span>
+        <span class="t-attr">div</span> { <span class="t-str">background-color: #e1f5fe; border: 2px solid #03a9f4; padding: 15px; margin-bottom: 10px;</span> }
+        <span class="t-attr">span</span> { <span class="t-str">background-color: #fff9c4; border: 1px solid #fbc02d; padding: 2px 5px;</span> }
+        <span class="t-attr">p</span> { <span class="t-str">background-color: #f1f8e9; border: 1px solid #8bc34a; padding: 10px;</span> }
+    <span class="t-tag">&lt;/style&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Blok Elementlər: Hər biri yeni sətirdən başlayır --&gt;</span>
+    <span class="t-tag">&lt;div&gt;</span>Mən bir Div elementiyəm. Bütün sətri tuturam.<span class="t-tag">&lt;/div&gt;</span>
+    <span class="t-tag">&lt;div&gt;</span>Mən də yeni sətirdən başladım.<span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-com">&lt;!-- Inline Elementlər: Yan-yana düzülürlər --&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu bir paraqrafdır (blokdur). Amma daxilindəki <span class="t-tag">&lt;span&gt;</span>bu sözlər (span)<span class="t-tag">&lt;/span&gt;</span> inlinedir. 
+    Həmçinin bir <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"#"</span><span class="t-tag">&gt;</span>link də əlavə etsəm<span class="t-tag">&lt;/a&gt;</span> o da sətirdə qalacaq.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-com">&lt;!-- Inline elementlərinin yan-yana duruşu --&gt;</span>
+    <span class="t-tag">&lt;strong&gt;</span>Qalın yazı<span class="t-tag">&lt;/strong&gt;</span> və <span class="t-tag">&lt;em&gt;</span>Maili yazı<span class="t-tag">&lt;/em&gt;</span> yan-yana durur.
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_div_element",
+                title: "HTML Div Element",
+                meta: "v1.0 • 35 MIN",
+                desc: "&lt;div&gt; elementi (Division sözünün qısaltmasıdır) HTML-də ən çox istifadə olunan, lakin öz-özlüyündə heç bir vizual mənası və ya xüsusi stili olmayan bir blok səviyyəli elementdir. O, veb-səhifənin müxtəlif hissələrini qruplaşdırmaq, onları bir <q>qutu</q> daxilinə yığmaq və CSS vasitəsilə bu qutuları idarə etmək üçün istifadə olunur. Müasir veb-dizaynın demək olar ki, bütün strukturu div elementləri üzərində qurulur. <br><br> <b>1. Div Elementinin Əsas Xüsusiyyətləri</b> <br> • <b>Blok Səviyyəli Davranış:</b> &lt;div&gt; həmişə yeni bir sətirdən başlayır və brauzerin mövcud olan bütün enini (100%) tutur. <br> • <b>Məntiqi Qruplaşdırma:</b> &lt;div&gt; bir neçə başlığı, paraqrafı, şəkli və ya digər elementləri bir araya gətirərək onlara vahid bir stil verməyə imkan yaradır. Bu, kodun oxunaqlılığını və idarəolunmasını artırır. <br> • <b>Stilsiz Başlanğıc:</b> Əgər CSS tətbiq etməsəniz, &lt;div&gt; sadəcə bir boş konteyner kimidir, ekranda heç bir haşiyə, rəng və ya xüsusi forma göstərmir. <br><br> <b>2. Niyə Div İstifadə Edirik?</b> <br> • <b>Düzüm (Layout) Qurmaq:</b> Saytın naviqasiya menyusunu (Navbar), yan panelini (Sidebar), əsas məzmun sahəsini (Main Content) və alt hissəsini (Footer) bir-birindən ayırmaq üçün istifadə olunur. <br> • <b>CSS Stilləndirmə:</b> CSS-də bir class və ya id təyin edərək, həmin &lt;div&gt; daxilindəki bütün elementlərə eyni fon rəngini, kənar boşluqlarını (padding) və ya şrift xüsusiyyətlərini tətbiq etmək üçün istifadə edilir. <br> • <b>JavaScript ilə İdarəetmə:</b> Səhifənin müəyyən bir hissəsini proqram vasitəsilə gizlətmək, göstərmək və ya dinamik olaraq dəyişdirmək üçün həmin hissəni &lt;div&gt; daxilinə alırıq. <br><br> <b>3. Div və Center (Mərkəzləşdirmə)</b> <br> Köhnə HTML-də mərkəzləşdirmə üçün &lt;center&gt; teqi var idi, lakin müasir standartlarda bu teq ləğv edilib. İndi biz bir &lt;div&gt; yaradırıq və CSS-də margin: auto; və ya display: flex; (justify-content: center) istifadə edərək məzmunu mərkəzləşdiririk. <br><br> <b>4. Semantik Elementlər və Div</b> <br> HTML5 ilə birlikdə &lt;header&gt;, &lt;main&gt;, &lt;article&gt; kimi teqlər gəldi. Bunlar da əslində texniki olaraq bir növ &lt;div&gt;-dir, lakin brauzerə və axtarış motorlarına həmin hissənin nə olduğunu izah edir. Əgər xüsusi bir məna yoxdursa, hələ də standart &lt;div&gt; teqi ən universal seçimdir. <br><br> <b>5. Box Model (Qutu Modeli)</b> <br> Hər bir &lt;div&gt; əslində bir qutudur. Bu qutunun dörd əsas hissəsi var: <br> • <b>Content:</b> İçindəki real məlumat (mətn, şəkil). <br> • <b>Padding:</b> Məlumatla kənar xətt (border) arasındakı daxili boşluq. <br> • <b>Border:</b> Qutunun kənar xətti. <br> • <b>Margin:</b> Qutunun digər elementlərlə arasındakı xarici məsafəsi. <br><br> <b>Dərsin Sonu: Professional Div Strukturlaşdırma Nümunəsi</b> <br> Aşağıdakı kodda sən bir veb-səhifənin necə bir neçə &lt;div&gt; blokuna bölündüyünü və onların CSS ilə necə nizamlandığını tam və kəsintisiz şəkildə görəcəksən. Bu nümunə sənin peşəkar veb-saytlar qurmağın üçün əsas onurğa sütunudur:",
+                info: [
+                    { h: "Division (Bölmə)", p: "Saytı məntiqi hissələrə ayırmaq üçün istifadə olunan ana teqdir." },
+                    { h: "Container Rolu", p: "Digər bütün HTML elementlərini daxilində saxlaya bilən blok səviyyəli konteynerdir." },
+                    { h: "CSS Bağlantısı", p: "Div teqləri CSS-siz sadəcə görünməz qutulardır, stilləndirmə onları vizuallaşdırır." },
+                    { h: "Layout Memarlığı", p: "Veb səhifənin struktur skeletini (Header, Content, Footer) yaratmaq üçün təməl vasitədir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Div Elementi ilə Səhifə Strukturu<span class="t-tag">&lt;/title&gt;</span>
+    <span class="t-tag">&lt;style&gt;</span>
+        <span class="t-com">/* Ana konteyner: Bütün məzmunu mərkəzdə saxlayır */</span>
+        <span class="t-attr">.main-wrapper</span> { 
+            <span class="t-str">width: 90%; 
+            margin: 20px auto; 
+            background-color: #f0f0f0; 
+            padding: 20px; 
+            border: 2px solid #ccc;</span> 
+        }
+        
+        <span class="t-com">/* Başlıq bölməsi */</span>
+        <span class="t-attr">.site-header</span> { 
+            <span class="t-str">background-color: #2c3e50; 
+            color: white; 
+            padding: 30px; 
+            text-align: center;</span> 
+        }
+        
+        <span class="t-com">/* Məzmun bölməsi */</span>
+        <span class="t-attr">.content-area</span> { 
+            <span class="t-str">background-color: white; 
+            border: 1px solid #ddd; 
+            padding: 25px; 
+            margin: 15px 0;</span> 
+        }
+        
+        <span class="t-com">/* Alt hissə (Footer) */</span>
+        <span class="t-attr">.site-footer</span> { 
+            <span class="t-str">background-color: #34495e; 
+            color: #bdc3c7; 
+            padding: 15px; 
+            text-align: center; 
+            font-size: 0.9em;</span> 
+        }
+    <span class="t-tag">&lt;/style&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Bütün saytı əhatə edən Div --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"main-wrapper"</span><span class="t-tag">&gt;</span>
+        
+        <span class="t-com">&lt;!-- Başlıq Div-i --&gt;</span>
+        <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"site-header"</span><span class="t-tag">&gt;</span>
+            <span class="t-tag">&lt;h1&gt;</span>ZeroToCoder Proqramlaşdırma Ensiklopediyası<span class="t-tag">&lt;/h1&gt;</span>
+        <span class="t-tag">&lt;/div&gt;</span>
+
+        <span class="t-com">&lt;!-- Əsas Məzmun Div-i --&gt;</span>
+        <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"content-area"</span><span class="t-tag">&gt;</span>
+            <span class="t-tag">&lt;h2&gt;</span>Niyə Div Ən Vacib Teqdir?<span class="t-tag">&lt;/h2&gt;</span>
+            <span class="t-tag">&lt;p&gt;</span>Çünki div vasitəsilə biz saytı hissələrə bölürük. Bu yazı hazırda ağ rəngli bir qutunun (div) daxilindədir.<span class="t-tag">&lt;/p&gt;</span>
+        <span class="t-tag">&lt;/div&gt;</span>
+
+        <span class="t-com">&lt;!-- Footer Div-i --&gt;</span>
+        <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"site-footer"</span><span class="t-tag">&gt;</span>
+            <span class="t-tag">&lt;p&gt;</span>Hazırladı: Emin | 2026<span class="t-tag">&lt;/p&gt;</span>
+        <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-tag">&lt;/div&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+                {
+                group: 1,
+                id: "html_class_attribute",
+                title: "HTML class Attribute",
+                meta: "v1.0 • 25 MIN",
+                desc: "HTML-də class atributu bir və ya bir neçə HTML elementinə eyni xüsusiyyətləri (həm vizual stil, həm də funksionallıq) vermək üçün istifadə olunan ən vacib və universal identifikatorlardan biridir. class atributu vasitəsilə biz elementləri məntiqi <q>ailələrə</q>, <q>qruplara</q> və ya <q>kateqoriyalara</q> bölürük. Bu, minlərlə sətirlik kodlarda eyni növ elementləri tək bir mərkəzdən (CSS və ya JavaScript vasitəsilə) idarə etməyə imkan yaradır. <br><br> <b>1. Class Atributunun Əsas Məntiqi və İstifadə Səbəbi</b> <br> Veb-səhifədə bir çox element eyni görünüşə malik ola bilər. Məsələn, səhifədəki bütün <q>Xəbər</q> başlıqlarının qırmızı, bütün <q>Təsvir</q> mətnlərinin isə boz olmasını istəyirsinizsə, hər bir elementə tək-tək CSS yazmaq həm vaxt aparır, həm də kodun həcmini lüzumsuz artırır. Bunun əvəzinə, onlara eyni class adını verirsiniz. <br> • <b>Təkrar İstifadə (Reusability):</b> Bir class adı eyni səhifədə limitsiz sayda elementə verilə bilər. Bu, class atributunun id atributundan ən əsas fərqidir. <br> • <b>Universal Tətbiq:</b> class atributu demək olar ki, bütün HTML elementlərinə (&lt;div&gt;, &lt;h1&gt;, &lt;p&gt;, &lt;a&gt;, &lt;li&gt;, &lt;span&gt; və s.) tətbiq edilə bilər. <br><br> <b>2. Sintaksis, Qaydalar və Standartlar</b> <br> • <b>HTML-də yazılış qaydası:</b> &lt;teq class=\"sinif-adi\"&gt;. <br> • <b>CSS-də çağırılma (Selector):</b> CSS faylında class-a müraciət edərkən adın qarşısına mütləq <b>nöqtə (.)</b> simvolu qoyulur (məsələn: .sinif-adi { color: blue; }). <br> • <b>Adlandırma Qaydaları:</b> <br> &nbsp;&nbsp; - Class adları rəqəmlə başlaya bilməz. <br> &nbsp;&nbsp; - Böyük və kiçik hərflərə qarşı həssasdır (Xeber və xeber tamamilə fərqli class-lardır). <br> &nbsp;&nbsp; - Adın daxilində boşluq simvolundan istifadə etmək qətiyyən olmaz (boşluq yerinə tire <q>-</q> və ya alt-xətt <q>_</q> istifadə olunur). <br><br> <b>3. Çoxlu Class İstifadəsi (Multiple Classes)</b> <br> Bir HTML elementi eyni anda bir neçə class-a sahib ola bilər. Bu, elementə müxtəlif xüsusiyyətləri <q>qat-qat</q> əlavə etməyə imkan verir. Class adları HTML daxilində bir-birindən boşluqla ayrılır. <br> • <b>Nümunə:</b> &lt;div class=\"qutu qirmizi-fon cerçive-alinmiş\"&gt;. Burada element eyni anda hər üç class-ın xüsusiyyətlərini daşıyacaq. Bu texnika proqramlaşdırmada <q>Don't Repeat Yourself</q> (Özünü Təkrar Etmə) prinsipinə xidmət edir. <br><br> <b>4. Class-ların JavaScript-də Rolu</b> <br> Proqramçılar təkcə dizayn üçün deyil, həm də JavaScript ilə elementləri seçmək üçün class-lardan istifadə edirlər. getElementsByClassName() və ya querySelectorAll() metodu vasitəsilə eyni class-a malik olan bütün elementləri bir massiv (array) şəklində tapıb, onlara eyni anda dinamik hərəkətlər, animasiyalar və ya klik hadisələri vermək mümkündür. <br><br> <b>5. CSS-də Spesifik və Mürəkkəb Seçicilər</b> <br> Sən müəyyən bir class-a malik olan ancaq konkret bir teqi hədəf ala bilərsən. <br> • <b>Məsələn:</b> p.error { font-weight: bold; } yazdıqda, bu stil yalnız error class-ına malik olan paraqraflara təsir edəcək. Əgər bir &lt;h1&gt; teqi də eyni error class-ına malikdirsə, o, bu stildən təsirlənməyəcək. Bu da dizaynda tam nəzarət imkanı yaradır. <br><br> <b>Dərsin Sonu: Professional class Attribute Memarlığı Nümunəsi</b> <br> Aşağıdakı koda diqqət yetir; burada class-ların təkrar istifadəsi, çoxlu class tətbiqi və CSS-də nöqtə (.) ilə idarəetmə mexanizmi heç bir detal kəsilmədən göstərilib. Bu dərsi mənimsəmək səni müasir CSS freymvorklarını (Bootstrap, Tailwind) anlamağa bir addım daha yaxınlaşdırır:",
+                info: [
+                    { h: "Reusability", p: "Eyni class adını səhifədəki istənilən sayda elementə tətbiq etmək mümkündür." },
+                    { h: "Dot Syntax (.)", p: "CSS faylında class-ları hədəf almaq üçün adın önündə nöqtə simvolu istifadə olunur." },
+                    { h: "Multi-classing", p: "Bir elementə aralarında boşluq qoyaraq birdən çox class vermək olar." },
+                    { h: "JavaScript Access", p: "Class-lar elementlərin proqram tərəfindən idarə olunması üçün əsas körpüdür." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;style&gt;</span>
+        <span class="t-com">/* 'city' sinfinə aid bütün elementlərin ümumi dizaynı */</span>
+        <span class="t-attr">.city</span> {
+            <span class="t-str">background-color: #34495e;
+            color: #ecf0f1;
+            margin: 15px;
+            padding: 25px;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;</span>
+        }
+
+        <span class="t-com">/* Xüsusi vəziyyətlər üçün köməkçi siniflər */</span>
+        <span class="t-attr">.highlight</span> { <span class="t-str">border: 4px solid #e67e22;</span> }
+        <span class="t-attr">.text-center</span> { <span class="t-str">text-align: center;</span> }
+        <span class="t-attr">.shadow</span> { <span class="t-str">box-shadow: 5px 5px 15px rgba(0,0,0,0.3);</span> }
+    <span class="t-tag">&lt;/style&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Standart class istifadəsi --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"city"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h2&gt;</span>Baku<span class="t-tag">&lt;/h2&gt;</span>
+        <span class="t-tag">&lt;p&gt;</span>Azərbaycanın paytaxtı və Xəzər dənizinin ən böyük liman şəhəridir.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-com">&lt;!-- Birdən çox class istifadəsi: city, highlight, shadow və text-center --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"city highlight shadow text-center"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h2&gt;</span>Shusha<span class="t-tag">&lt;/h2&gt;</span>
+        <span class="t-tag">&lt;p&gt;</span>Azərbaycanın mədəniyyət paytaxtı və qədim qala şəhəridir.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-com">&lt;!-- Digər bir elementdə eyni class-ın təkrarı --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class=</span><span class="t-str">"city"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h2&gt;</span>Ganja<span class="t-tag">&lt;/h2&gt;</span>
+        <span class="t-tag">&lt;p&gt;</span>Nizami Gəncəvinin vətəni olan tarixi sənətkarlıq mərkəzidir.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/div&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_id_attribute",
+                title: "HTML id Attribute",
+                meta: "v1.0 • 25 MIN",
+                desc: "HTML-də id atributu, veb-səhifədəki hər hansı bir HTML elementinə verilən tamamilə unikal (təkrarolunmaz) bir identifikatordur. Bu atribut, elementin həm dizayn (CSS), həm də funksionallıq (JavaScript) baxımından səhifədəki digər minlərlə elementdən fərqləndirilməsini təmin edir. Əgər class atributunu bir qrup insanın ortaq forması kimi təsəvvür ediriksə, id atributu həmin insanların hər birinin özünəməxsus barmaq izi, şəxsiyyət vəsiqəsinin FİN kodu və ya pasport nömrəsi kimidir. Bir sənəd daxilində heç bir halda iki element eyni id-yə sahib ola bilməz. <br><br> <b>1. id Atributunun Fundamental və Dəyişməz Qaydaları</b> <br> Bu qaydalar veb-standartların təməlidir və onlara əməl etməmək saytın strukturunun həm brauzer, həm də axtarış motorları tərəfindən səhv oxunmasına səbəb olar: <br> • <b>Tam Unikallıq Şərti:</b> HTML sənədi daxilində müəyyən bir id adı yalnız bir dəfə işlədilə bilər. Məsələn, sənin saytında <q>nav-bar</q> adlı bir id varsa, ikinci bir elementə bu adı vermək qətiyyən qadağandır. Əgər bu qaydanı pozsan, JavaScript yalnız birinci tapdığı elementlə işləyəcək. <br> • <b>Tək Element, Tək Kimlik:</b> Bir elementin eyni anda bir neçə id-si ola bilməz. Class-larda boşluqla ayrılmış bir neçə ad yazmaq mümkündürsə, id-də bu mümkün deyil. id=\"header main\" yazılışı tamamilə səhvdir. <br> • <b>Hərf Həssaslığı (Case Sensitivity):</b> id adları <q>case-sensitive</q> xüsusiyyətinə malikdir. Yəni <q>MyHeader</q> ilə <q>myheader</q> brauzer üçün tamamilə fərqli iki element kimi qəbul edilir. <br> • <b>Adlandırma Standartları:</b> id adları mütləq bir hərflə başlamalıdır. Rəqəmlə başlamaq HTML standartlarına uyğun deyil. Adın daxilində boşluq simvolu istifadə edilə bilməz. Yalnız tire <q>-</q>, alt-xətt <q>_</q> və nöqtə <q>.</q> kimi simvollardan istifadəyə icazə verilir. <br><br> <b>2. id Atributunun Üç Əsas Strateji İstifadə Sahəsi</b> <br> • <b>CSS ilə Nöqtə Atışı Stilləndirmə:</b> Əgər səhifədəki yüzlərlə eyni tipli element arasından yalnız birinin xüsusi kölgəsi, rəngi, animasiyası və ya yerləşməsi olmalıdırsa, biz ona id veririk. CSS faylında id elementlərini hədəf almaq üçün hashtag (#) simvolundan istifadə olunur. Məsələn: #xususi-blok { width: 100%; }. <br> • <b>JavaScript ilə DOM Manipulyasiyası:</b> Proqramlaşdırma dünyasında ən sürətli və effektiv seçim metodu document.getElementById() əmridir. JavaScript bu id vasitəsilə elementi saniyənin mində biri qədər sürətlə tapır. <br> • <b>HTML Link Anchors (Səhifə Daxili Naviqasiya):</b> Çox uzun veb-səhifələrdə istifadəçini səhifənin ən yuxarısından ən aşağısına və ya konkret bir bölməyə sürətli keçid etdirmək üçün id-ləər əvəzolunmazdır. Məsələn, bir linkin href hissəsinə <q>#elaqe</q> yazdıqda, brauzer həmin id-yə sahib olan bölməni tapıb ekranı dərhal ora sürüşdürür. <br><br> <b>3. id və class Arasındakı Dərin Müqayisə (Cədvəlsiz İzah)</b> <br> Bu iki atribut arasındakı fərq hər bir veb-tərtibatçının bilməli olduğu ən vacib nüansdır. İlk növbədə, say və təkrar məsələsinə baxaq: Class-lar bir <q>çoxluq</q> ifadə edir, yəni eyni dizaynı 50 fərqli elementə vermək üçün class istifadə olunur; id isə <q>fərdilik</q> bildirir və yalnız tək bir element üçün nəzərdə tutulub. <br> İkinci vacib məqam CSS Spesifikliyidir (Specificity). id-nin dizayn çəkisi class-dan qat-qat yüksəkdir. Əgər bir elementə həm id, həm də class vasitəsilə fərqli rənglər təyin olunsa, brauzer həmişə id-nin verdiyi rəngi tətbiq edəcək. Bu, id-nin CSS iyerarxiyasında daha ali mövqedə olduğunu göstərir. <br><br> <b>4. Peşəkar Tövsiyələr və Təhlükəsizlik</b> <br> Peşəkar kodlaşdırma zamanı id-lərdən yalnız mütləq lazım olduqda istifadə etmək məsləhətdir. Məsələn, saytın loqosu, ana naviqasiya menyusu (header), ana məzmun zonası (main-content) və alt hissə (footer) üçün id-lərdən istifadə etmək standart hesab olunur. Lakin kiçik elementlər (məsələn, siyahı elementləri və ya adi paraqraflar) üçün class-lara üstünlük verilməlidir. Həmçinin, id adlarını seçərkən onların mənasını (semantikasını) qorumaq lazımdır; <q>id1</q> və ya <q>blok-5</q> kimi mənasız adlar yerinə <q>user-profile-section</q> yazmaq kodun gələcəkdə oxunmasını asanlaşdırır. <br><br> <b>Dərsin Sonu: Professional id Atributu Memarlığı Nümunəsi</b> <br> Aşağıdakı kodda sən id-nin həm CSS-deki ali gücünü, həm JavaScript ilə olan qırılmaz əlaqəsini, həm də səhifə daxili unikal sıçrayış funksiyasını heç bir detal kəsilmədən görəcəksən. Bu nümunə sənin HTML strukturlarını daha dərindən anlamana kömək edəcək:",
+                info: [
+                    { h: "Atomic Uniqueness", p: "Hər bir ID dəyəri sənəd daxilində mütləq unikal olmalıdır." },
+                    { h: "Priority Logic", p: "CSS iyerarxiyasında ID seçicisi class seçicisindən daha üstün çəkiyə malikdir." },
+                    { h: "Memory Access", p: "getElementById metodu elementləri birbaşa hash-map üzərindən seçərək performansı artırır." },
+                    { h: "Semantic Naming", p: "ID adları elementin funksional rolunu əks etdirən kebab-case formatında olmalıdır." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>id Atributu Pro-Level<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Global Unikal İdentifikator --&gt;</span>
+    <span class="t-tag">&lt;header</span> <span class="t-attr">id=</span><span class="t-str">"main-header-01"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h1&gt;</span>Arxitektura İzahı<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;/header&gt;</span>
+
+    <span class="t-com">&lt;!-- Naviqasiya Anchor Nümunəsi --&gt;</span>
+    <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"#technical-spec"</span><span class="t-tag">&gt;</span>Spesifikasiyalara Keçid<span class="t-tag">&lt;/a&gt;</span>
+
+    <span class="t-tag">&lt;div</span> <span class="t-attr">style=</span><span class="t-str">"height: 1200px;"</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-tag">&lt;section</span> <span class="t-attr">id=</span><span class="t-str">"technical-spec"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h2&gt;</span>Texniki Spesifikasiyalar<span class="t-tag">&lt;/h2&gt;</span>
+        <span class="t-tag">&lt;p&gt;</span>Bu bölmə id vasitəsilə hədəflənib.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/section&gt;</span>
+
+    <span class="t-tag">&lt;script&gt;</span>
+        <span class="t-com">// DOM API vasitəsilə yüksək performanslı seçim</span>
+        <span class="t-tag">const</span> <span class="t-attr">target</span> = <span class="t-attr">document</span>.<span class="t-attr">getElementById</span>(<span class="t-str">'technical-spec'</span>);
+        <span class="t-attr">console</span>.<span class="t-attr">log</span>(<span class="t-str">'Hədəf obyekt tapıldı: '</span> + <span class="t-attr">target</span>.<span class="t-attr">id</span>);
+    <span class="t-tag">&lt;/script&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_buttons_architecture",
+                title: "HTML Buttons",
+                meta: "v1.0 • 20 MIN",
+                desc: "Veb-interfeyslərin ən kritik interaktiv komponenti olan &lt;button&gt; elementi, istifadəçi ilə sistem arasındakı əsas əlaqə nöqtəsidir. Proqram təminatı mühəndisliyi baxımından HTML düymələri sadəcə kliklənən vizual obyektlər deyil, müəyyən bir hadisəni (event) tetikləyən, məlumatı serverə göndərən və ya istifadəçi ssenarisini irəli aparan funksional vahidlərdir. Düymələr səhifənin dinamikliyini təmin edən <q>trigger</q> mexanizmləridir. <br><br> <b>1. &lt;button&gt; Elementinin Fundamental Struktur Analizi</b> <br> HTML5 standartlarında düymələr çoxfunksiyalı elementlərdir. Onların ən böyük üstünlüyü daxilində həm mətn, həm də digər HTML elementlərini saxlaya bilməsidir. <br> • <b>Semantik Üstünlük:</b> Real &lt;button&gt; teqi brauzer tərəfindən avtomatik olaraq fokuslana bilən edilir və klaviatura (Enter/Space) ilə idarəetməni dəstəkləyir. Bu, əlçatanlıq (accessibility) üçün mütləqdir. <br> • <b>Cüt Teq Quruluşu:</b> Düymə elementi açılan &lt;button&gt; və bağlanan &lt;/button&gt; teqləri ilə formalaşır. <br><br> <b>2. Düymə Tipləri (The type Attribute)</b> <br> Düymənin davranışını müəyyən edən ən vacib atribut type atributudur: <br> • <b>type=\"button\":</b> Heç bir standart davranışı olmayan təmiz düymədir. Adətən JavaScript funksiyalarını çağırmaq üçün istifadə olunur. <br> • <b>type=\"submit\":</b> Bir form daxilində yerləşən düymənin standart tipidir. Klikləndikdə formadakı bütün məlumatları serverə göndərir. <br> • <b>type=\"reset\":</b> Klikləndikdə daxil olduğu formadakı bütün giriş sahələrini ilkin boş vəziyyətinə qaytarır. <br><br> <b>3. Kritik Atributlar və Funksional İdarəetmə</b> <br> • <b>disabled:</b> Bu boolean atribut düyməni qeyri-aktiv edir. Düymə görünür, lakin kliklənə bilmir. <br> • <b>name və value:</b> Server-side proqramlaşdırmada düymənin kimliyini və daşıdığı məlumatı bildirmək üçün istifadə olunur. <br> • <b>autofocus:</b> Səhifə yüklənən kimi fokusun avtomatik olaraq həmin düyməyə keçməsini təmin edir. <br><br> <b>4. Hadisə İdarəetməsi (Event Handling)</b> <br> Düymələrin əsas məqsədi bir hadisə yaratmaqdır. HTML daxilində en çox istifadə olunan hadisə atributu <b>onclick</b> hadisəsidir. Bu atribut vasitəsilə biz düymə klikləndikdə hansı JavaScript kodunun icra olunacağını təyin edirik. Məsələn: onclick=\"alert('Məlumat göndərildi!')\". <br><br> <b>5. Düymə vs Link: Mühəndislik Fərqi</b> <br> Əgər istifadəçi bir səhifədən başqa səhifəyə keçirsə, bu <b>linkdir</b>. Əgər istifadəçi bir hərəkət icra edirsə (göndərmək, silmək, açmaq), bu <b>düymədir</b>. Bu fərq həm SEO, həm də brauzerin səhifəni emal etməsi üçün mühümdür. <br><br> <b>Dərsin Sonu: Professional Button Memarlığı Nümunəsi</b> <br> Aşağıdakı kodda sən düymələrin müxtəlif tiplərini, atributlarını və interaktivlik imkanlarını heç bir detal kəsilmədən görəcəksən. Bu nümunələri mənimsəmək real layihələrdə istifadəçi girişini idarə etmək üçün təməl bazadır:",
+                info: [
+                    { h: "Button Types", p: "button, submit və reset tipləri düymənin davranışını kökündən dəyişir." },
+                    { h: "Event Triggers", p: "onclick hadisəsi JavaScript kodlarını işə salmaq üçün ən sadə və effektiv yoldur." },
+                    { h: "State Management", p: "disabled atributu vasitəsilə düymənin aktiv/passiv vəziyyəti idarə olunur." },
+                    { h: "Nesting Content", p: "Düymələrin daxilinə ikona və ya şəkil yerləşdirərək dizaynı zənginləşdirmək olar." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Düymə Arxitekturası<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Standart Funksional Düymə --&gt;</span>
+    <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"button"</span> <span class="t-attr">onclick=</span><span class="t-str">"alert('Sistem aktivdir!')"</span><span class="t-tag">&gt;</span>
+        Sistemi İşə Sal
+    <span class="t-tag">&lt;/button&gt;</span>
+
+    <span class="t-com">&lt;!-- Kilidli (Disabled) Düymə --&gt;</span>
+    <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"button"</span> <span class="t-attr">disabled</span><span class="t-tag">&gt;</span>
+        Təsdiqlə (Gözləmədə)
+    <span class="t-tag">&lt;/button&gt;</span>
+
+    <span class="t-com">&lt;!-- İkon daxil edilmiş düymə --&gt;</span>
+    <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"button"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"search-icon.png"</span> <span class="t-attr">alt=</span><span class="t-str">""</span> <span class="t-attr">style=</span><span class="t-str">"width:15px;"</span><span class="t-tag">&gt;</span> Axtar
+    <span class="t-tag">&lt;/button&gt;</span>
+
+    <span class="t-com">&lt;!-- Forma daxilində Submit və Reset düymələri --&gt;</span>
+    <span class="t-tag">&lt;form&gt;</span>
+        <span class="t-tag">&lt;input</span> <span class="t-attr">type=</span><span class="t-str">"text"</span> <span class="t-attr">placeholder=</span><span class="t-str">"Adınız"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"submit"</span><span class="t-tag">&gt;</span>Göndər<span class="t-tag">&lt;/button&gt;</span>
+        <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"reset"</span><span class="t-tag">&gt;</span>Sıfırla<span class="t-tag">&lt;/button&gt;</span>
+    <span class="t-tag">&lt;/form&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_iframes_deep_dive",
+                title: "HTML Iframes",
+                meta: "v1.0 • 30 MIN",
+                desc: "HTML-də iframe (Inline Frame), cari HTML sənədinin daxilində başqa bir müstəqil HTML sənədini nümayiş etdirmək üçün istifadə olunan güclü bir elementdir. Proqramlaşdırma məntiqi ilə yanaşsaq, iframe bir veb-səhifənin içində açılmış <q>pəncərə</q> kimidir. Bu pəncərə vasitəsilə biz başqa bir veb-saytı, xəritəni, videonu və ya hər hansı bir interaktiv sənədi öz saytımıza daxil (embed) edə bilərik. Iframe-lər müasir vebdə <q>micro-frontend</q> yanaşmalarında və xarici servislərin inteqrasiyasında əvəzolunmazdır. <br><br> <b>1. Iframe Sintaksisi və Təməl Atributlar</b> <br> Iframe elementi &lt;iframe src=\"url\"&gt;&lt;/iframe&gt; şəklində yazılır. <br> • <b>src Atributu:</b> Bu, iframe-in ürəyidir. Buraya həm daxili fayl yolu (məsələn, about.html), həm də xarici tam URL (məsələn, https://www.wikipedia.org) yazıla bilər. <br> • <b>Ölçüləndirmə (Width və Height):</b> Iframe-in səhifədə nə qədər yer tutacağını müəyyən etmək üçün width və height atributlarından istifadə olunur. <br> • <b>title Atributu:</b> Əlçatanlıq (Accessibility) baxımından iframe-in içindəki məzmunun nə olduğunu təsvir edən qısa bir başlıq yazmaq mütləqdir. <br><br> <b>2. Iframe ilə Təhlükəsizlik: sandbox Atributu</b> <br> Iframe vasitəsilə xarici bir saytı öz saytımıza gətirdiyimiz üçün təhlükəsizlik ən önəmli faktora çevrilir. <br> • <b>sandbox:</b> Bu atribut iframe daxilindəki məzmun üçün ekstra məhdudiyyətlər tətbiq edir. Məsələn, formaların göndərilməsini, JavaScript-in işləməsini və ya yeni pəncərələrin açılmasını bloklaya bilər. <br> • <b>İcazələr:</b> Əgər iframe daxilində müəyyən funksiyaların işləməsini istəyiriksə, allow-scripts, allow-forms kimi dəyərlər əlavə edilə bilər. <br><br> <b>3. Linklərin Iframe Daxilində Hədəf Alınması (Targeting)</b> <br> Iframe-in ən maraqlı funksiyalarından biri, bir linkə kliklədikdə həmin məzmunun məhz iframe daxilində açılmasını təmin etməkdir. Bunun üçün iframe elementinə unikal bir <b>name</b> atributu verilir (məsələn: name=\"ders-penceresi\"). Səhifədəki hər hansı bir linkin <b>target</b> atributu həmin isimlə eyniləşdirilir. Bu zaman linkə kliklədikdə brauzer yeni səhifə açmaq əvəzinə, məzmunu həmin iframe-in daxilinə yükləyir. <br><br> <b>4. Iframe-in Praktiki İstifadə Sahələri</b> <br> • <b>Video İnteqrasiyası:</b> YouTube videolarının digər saytlarda göstərilməsi. <br> • <b>Xəritə Yerləşdirmə:</b> Google Maps vasitəsilə ünvanların vizuallaşdırılması. <br> • <b>Reklam Blokları:</b> Bannerlərin əsas saytın koduna qarışmadan nümayişi. <br> • <b>Ödəmə Sistemləri:</b> Təhlükəsiz bank ödəniş pəncərələrinin inteqrasiyası. <br><br> <b>5. Mühəndislik Baxımından Iframe-in Mənfi Cəhətləri</b> <br> • <b>Performans:</b> Hər bir iframe yeni bir HTTP sorğusu deməkdir və səhifəni ləngidə bilər. <br> • <b>SEO:</b> Axtarış motorları iframe daxilindəki məlumatları indeksləməkdə çətinlik çəkir. <br> • <b>Responsivlik:</b> Mobil cihazlarda iframe ölçülərini idarə etmək əlavə texniki həllər tələb edir. <br><br> <b>Dərsin Sonu: Professional Iframe Memarlığı Nümunəsi</b> <br> Aşağıdakı kodda sən iframe-in təməl quruluşunu, linklərlə qarşılıqlı əlaqəsini və sandbox təhlükəsizlik mexanizmini heç bir detal kəsilmədən görəcəksən. Bu nümunə səni veb-inteqrasiya mütəxəssisi olmağa bir addım daha yaxınlaşdırır:",
+                info: [
+                    { h: "Nested Context", p: "Iframe öz daxilində tamamilə müstəqil bir HTML mühiti yaradır." },
+                    { h: "Security (Sandbox)", p: "Sandbox atributu xarici məzmunun əsas sayta zərər verməsinin qarşısını alır." },
+                    { h: "Dynamic Targeting", p: "Linkləri name atributu vasitəsilə birbaşa iframe daxilinə yönləndirmək olar." },
+                    { h: "External Embeds", p: "Video və xəritə kimi xarici xidmətlərin sayta inteqrasiyası üçün əsas vasitədir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Iframe Arxitekturası<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-com">&lt;!-- Standart İframe: Wikipedia inteqrasiyası --&gt;</span>
+    <span class="t-tag">&lt;iframe</span> <span class="t-attr">src=</span><span class="t-str">"https://www.wikipedia.org"</span> <span class="t-attr">width=</span><span class="t-str">"100%"</span> <span class="t-attr">height=</span><span class="t-str">"400"</span> <span class="t-attr">title=</span><span class="t-str">"Wikipedia Ana Səhifə"</span><span class="t-tag">&gt;</span>
+        Sizin brauzeriniz iframe dəstəkləmir.
+    <span class="t-tag">&lt;/iframe&gt;</span>
+
+    <span class="t-com">&lt;!-- Dinamik Iframe və Link Əlaqəsi --&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://www.w3schools.com"</span> <span class="t-attr">target=</span><span class="t-str">"pencere"</span><span class="t-tag">&gt;</span>W3Schools Aç<span class="t-tag">&lt;/a&gt;</span> | 
+        <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://www.google.com/maps/embed"</span> <span class="t-attr">target=</span><span class="t-str">"pencere"</span><span class="t-tag">&gt;</span>Xəritəni Aç<span class="t-tag">&lt;/a&gt;</span>
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;iframe</span> <span class="t-attr">name=</span><span class="t-str">"pencere"</span> <span class="t-attr">width=</span><span class="t-str">"100%"</span> <span class="t-attr">height=</span><span class="t-str">"300"</span> <span class="t-attr">style=</span><span class="t-str">"border:2px solid black;"</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/iframe&gt;</span>
+
+    <span class="t-com">&lt;!-- Təhlükəsiz Sandbox Iframe --&gt;</span>
+    <span class="t-tag">&lt;iframe</span> <span class="t-attr">src=</span><span class="t-str">"demo.html"</span> <span class="t-attr">sandbox=</span><span class="t-str">"allow-scripts"</span> <span class="t-attr">title=</span><span class="t-str">"Təhlükəsiz Zona"</span><span class="t-tag">&gt;</span><span class="t-tag">&lt;/iframe&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_javascript_integration",
+                title: "HTML JavaScript",
+                meta: "v1.5 • 50 MIN",
+                desc: "HTML səhifənin strukturunu (skeletini), CSS vizual görünüşünü (geyimini) müəyyən etdiyi halda, JavaScript həmin səhifəyə <q>beyin</q> və <q>hərəkət</q> verir. JavaScript inteqrasiyası vasitəsilə statik HTML sənədi canlı, interaktiv bir tətbiqə çevrilir. Bu proses proqramlaşdırmada DOM (Document Object Model) manipulyasiyası adlanır və veb-tərtibatçının ən güclü silahıdır. <br><br> <b>1. &lt;script&gt; Elementi: Giriş Qapısı</b> <br> HTML-də JavaScript kodlarını daxil etmək üçün &lt;script&gt; teqindən istifadə olunur. Bu teq brauzerə bildirir ki, daxildəki mətn adi simvollar deyil, icra olunmalı olan proqram kodlarıdır. <br> • <b>Daxili (Internal) JavaScript:</b> Kodlar birbaşa HTML faylının daxilində, &lt;script&gt; və &lt;/script&gt; teqləri arasında yazılır. Bu üsul kiçik skriptlər və ya sürətli testlər üçün əlverişlidir. <br> • <b>Xarici (External) JavaScript:</b> Kodlar .js uzantılı ayrı bir faylda saxlanılır və HTML-ə src (source) atributu ilə qoşulur: &lt;script src=\"script.js\"&gt;&lt;/script&gt;. Bu, peşəkar layihələrdə kodun təmiz qalması və təkrar istifadəsi üçün ən ideal yoldur. <br><br> <b>2. Skriptlərin Yerləşdirilmə Strategiyası</b> <br> Skript teqinin harada yerləşdirilməsi səhifənin yüklənmə sürətinə və funksionallığına birbaşa təsir edir: <br> • <b>&lt;head&gt; daxilində:</b> Skriptlər burada yerləşdikdə, brauzer səhifənin qalan hissəsini yükləməzdən əvvəl skripti oxuyur. Bu, bəzən səhifənin açılışını ləngidə bilər. <br> • <b>&lt;body&gt;-nin sonunda:</b> Ən çox tövsiyə olunan üsuldur. HTML elementləri tam yükləndikdən sonra skriptin işə düşməsi həm sürəti artırır, həm də skriptin HTML elementlərini <q>tapmamaq</q> riskini aradan qaldırır. <br> • <b>Async və Defer:</b> Müasir HTML-də async (skript hazır olan kimi icra olunur) və defer (səhifə tam analiz edildikdən sonra icra olunur) atributları ilə yüklənmə prosesini daha peşəkar şəkildə idarə etmək mümkündür. <br><br> <b>3. JavaScript ilə HTML-ə Müdaxilə (DOM Manipulyasiyası)</b> <br> JavaScript-in əsas gücü HTML elementlərini oxumaq, dəyişmək və ya silmək bacarığındadır. Bunun üçün ən çox istifadə olunan metodlar bunlardır: <br> • <b>document.getElementById():</b> Bu metod vasitəsilə biz unikal id-si olan elementi tapırıq. <br> • <b>innerHTML və textContent:</b> Seçilmiş elementin daxilindəki mətni və ya HTML kodunu dəyişmək üçün istifadə olunur. <br> • <b>style obyekti:</b> JavaScript vasitəsilə elementlərin CSS xüsusiyyətlərini (rəng, ölçü, gizlətmək və s.) dinamik olaraq dəyişməyə imkan verir. <br><br> <b>4. &lt;noscript&gt; Teqi: Ehtiyat Planı</b> <br> Bəzən istifadəçilər təhlükəsizlik məqsədilə brauzerlərində JavaScript-i söndürürlər və ya brauzer köhnə olduğu üçün skriptləri dəstəkləmir. Bu halda &lt;noscript&gt; teqi işə düşür. Bu teqin daxilindəki məzmun yalnız JavaScript işləmədikdə görünür. Məsələn, istifadəçiyə <q>Səhifənin tam işləməsi üçün JavaScript-i aktivləşdirin</q> mesajını göstərmək üçün bu teq əvəzolunmazdır. <br><br> <b>5. Event-Driven (Hadisə Əsaslı) Proqramlaşdırma</b> <br> HTML və JavaScript-in birgə işləməsinin ən gözəl nümunəsi <q>hadisələrdir</q> (Events). İstifadəçi səhifədə bir hərəkət etdikdə (klikləmək, klaviaturada yazı yazmaq, mausu hərəkət etdirmək), JavaScript bu hadisəni tutur və cavab verir. <br> • <b>onclick:</b> Düymə klikləndikdə funksiyanı işə salır. <br> • <b>onmouseover:</b> Maus elementin üzərinə gəldikdə baş verir. <br> • <b>onload:</b> Səhifə və ya şəkil tam yükləndikdə tetiklənir. <br><br> <b>Dərsin Sonu: Professional JavaScript İnteqrasiyası Nümunəsi</b> <br> Aşağıdakı kodda sən həm HTML-in strukturunu, həm də JavaScript-in həmin strukturu necə <q>canlandırdığını</q> heç bir detal kəsilmədən görəcəksən. Bu nümunə sənin kod yazma məntiqini yeni səviyyəyə qaldıracaq:",
+                info: [
+                    { h: "DOM Selection", p: "JavaScript elementləri ID, class və ya teq adı ilə seçib idarə edə bilər." },
+                    { h: "Interactivity", p: "Hadisələr (Events) istifadəçinin hərəkətlərinə dərhal cavab verməyə imkan yaradır." },
+                    { h: "External Scripting", p: "Xarici .js faylları kodun oxunmasını və idarə olunmasını asanlaşdırır." },
+                    { h: "Noscript Support", p: "JavaScript işləməyən mühitlərdə istifadəçi təcrübəsini qorumaq üçün noscript istifadə olunur." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-head">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>JavaScript İnteqrasiyası<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-head">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1</span> <span class="t-attr">id=</span><span class="t-str">"basliq"</span><span class="t-tag">&gt;</span>Statik Başlıq<span class="t-tag">&lt;/h1&gt;</span>
+    
+    <span class="t-tag">&lt;button</span> <span class="t-attr">type=</span><span class="t-str">"button"</span> <span class="t-attr">onclick=</span><span class="t-str">"canlandir()"</span><span class="t-tag">&gt;</span>Düyməni Kliklə<span class="t-tag">&lt;/button&gt;</span>
+
+    <span class="t-com">&lt;!-- JavaScript aktiv deyilsə bu görünəcək --&gt;</span>
+    <span class="t-tag">&lt;noscript&gt;</span>
+        Sizin brauzeriniz JavaScript dəstəkləmir!
+    <span class="t-tag">&lt;/noscript&gt;</span>
+
+    <span class="t-tag">&lt;script&gt;</span>
+        <span class="t-tag">function</span> <span class="t-attr">canlandir</span>() {
+            <span class="t-com">// Elementi seçirik</span>
+            <span class="t-tag">const</span> <span class="t-attr">el</span> = <span class="t-attr">document</span>.<span class="t-attr">getElementById</span>(<span class="t-str">'basliq'</span>);
+            
+            <span class="t-com">// Məzmunu dəyişirik</span>
+            <span class="t-attr">el</span>.<span class="t-attr">innerHTML</span> = <span class="t-str">"JavaScript tərəfindən canlandırıldı!"</span>;
+            
+            <span class="t-com">// Stil veririk</span>
+            <span class="t-attr">el</span>.<span class="t-attr">style</span>.<span class="t-attr">color</span> = <span class="t-str">"#000000"</span>;
+            <span class="t-attr">el</span>.<span class="t-attr">style</span>.<span class="t-attr">fontSize</span> = <span class="t-str">"40px"</span>;
+        }
+    <span class="t-tag">&lt;/script&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-html">&lt;/html&gt;</span>`
+            },
+        ];
+
+        function renderLesson(id) {
+            const item = htmlRepository.find(x => x.id === id);
+            const container = document.getElementById('content-view');
+                        
+            container.classList.remove('animate');
+            void container.offsetWidth;
+            container.classList.add('animate');
+
+            container.innerHTML = `
+                <div class="lesson-header">
+                    <div class="lesson-meta">
+                        <span class="tag-version">${item.meta.split(' • ')[0]}</span>
+                        <span class="tag-time">⏱ ${item.meta.split(' • ')[1]}</span>
+                    </div>
+                    <h1 class="title-h1">${item.title}</h1>
+                </div>
+
+                <p class="description">${item.desc}</p>
+
+                <div class="code-window">
+                    <div class="code-top">
+                        <div class="code-file">SNIPPET: ${item.id.toUpperCase()}.HTML</div>
+                        <button class="btn-copy" onclick="copy(this)">KOPYALA</button>
+                    </div>
+                    <div class="code-area">
+                        <pre><code>${item.code}</code></pre>
+                    </div>
+                </div>
+
+                </div> 
+
+    ${item.descAfter ? `<p class="description">${item.descAfter}</p>` : ''}
+<div class="info-grid">
+            ${item.info.map(i => `
+                <div class="info-card">
+                    <h4>${i.h}</h4>
+                    <p>${i.p}</p>
+                </div>
+            `).join('')}
+        </div>
+            `; 
+
+            document.getElementById('bread-title').innerText = item.id.toUpperCase();
+            
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-id') === id);
+            });
+        }
+
+        function init() {
+            for(let i=1; i<=3; i++) {
+                const list = document.getElementById(`nav-list-${i}`);
+                htmlRepository.filter(x => x.group === i).forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'nav-item';
+                    div.setAttribute('data-id', item.id);
+                    div.innerHTML = `<span class="nav-num">0${index+1}</span> ${item.title}`;
+                    div.onclick = () => renderLesson(item.id);
+                    list.appendChild(div);
+                });
+            }
+            renderLesson('what_is_html');
+        }
+
+        function copy(btn) {
+            const code = btn.parentElement.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code);
+            btn.innerText = "✓ KOPYALANDI";
+            setTimeout(() => btn.innerText = "KOPYALA", 2000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
